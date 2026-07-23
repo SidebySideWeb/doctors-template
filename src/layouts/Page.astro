@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCallBar from '../components/MobileCallBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide sticky practical sidebar column wrapper (page provides its own). */
+  bare?: boolean;
+}
+
+const { title, description, bare = false } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main" class:list={!bare && 'pb-0'}>
+    <slot />
+  </main>
+  <Footer />
+  <MobileCallBar />
+</Base>

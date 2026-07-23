@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import doctorPhoto from '../assets/doctor.png';
+import { practice } from '../config/practice';
+
+interface Props {
+  showLink?: boolean;
+}
+
+const { showLink = true } = Astro.props;
+---
+
+<aside class="flex gap-4 rounded border border-line bg-surface p-5 shadow-ambient">
+  <div class="size-14 shrink-0 overflow-hidden rounded-full border border-line">
+    <Image
+      src={doctorPhoto}
+      alt=""
+      width={56}
+      height={56}
+      class="size-full object-cover object-[center_15%]"
+      loading="lazy"
+    />
+  </div>
+  <div class="min-w-0">
+    <p class="m-0 font-body text-base font-semibold text-ink">{practice.doctor.fullName}</p>
+    <p class="m-0 mt-0.5 font-body text-caption text-muted">{practice.doctor.credentials}</p>
+    {
+      showLink && (
+        <a href="/iatros" class="mt-2 inline-block font-body text-small font-semibold text-accent no-underline hover:text-accent-hover">
+          Βιογραφικό →
+        </a>
+      )
+    }
+  </div>
+</aside>

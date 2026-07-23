@@ -1,0 +1,455 @@
+---
+import Page from '../layouts/Page.astro';
+import EmergencyBanner from '../components/EmergencyBanner.astro';
+import EcgRule from '../components/EcgRule.astro';
+import { getCollection } from 'astro:content';
+import { practice, dayLabel } from '../config/practice';
+
+const services = (await getCollection('services'))
+  .filter((s) => !s.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const weekdays = [1, 2, 3, 4, 5] as const;
+---
+
+<Page
+  title="Αίτημα ραντεβού"
+  description="Στείλτε αίτημα ραντεβού. Θα σας καλέσουμε για επιβεβαίωση — δεν αποτελεί οριστική κράτηση."
+>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <EmergencyBanner class="mb-8" />
+
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12" data-booking>
+      <div class="lg:col-span-8 space-y-8" id="booking-form">
+        <h1 class="font-display text-h1 text-ink m-0">Αίτημα ραντεβού</h1>
+        <p class="mt-4 max-w-2xl font-body text-lead text-muted">
+          Συμπληρώστε τα στοιχεία επικοινωνίας. Θα σας καλέσουμε εντός ενός εργάσιμου
+          για να επιβεβαιώσουμε. Το αίτημα δεν αποτελεί οριστική κράτηση.
+        </p>
+
+        <div class="my-8">
+          <EcgRule width={100} />
+        </div>
+
+        <div class="space-y-8">
+          <!-- Step indicator -->
+          <ol class="m-0 flex list-none items-center gap-2 p-0 sm:gap-4" aria-label="Βήματα">
+            <li class="flex items-center gap-2" data-step-indicator="1">
+              <span class="flex size-8 items-center justify-center rounded-full bg-action font-body text-small font-semibold text-surface" data-step-dot>1</span>
+              <span class="hidden font-body text-eyebrow font-semibold tracking-[0.12em] text-ink sm:inline">ΕΞΕΤΑΣΗ</span>
+            </li>
+            <li class="h-px flex-1 bg-line" aria-hidden="true"></li>
+            <li class="flex items-center gap-2" data-step-indicator="2">
+              <span class="flex size-8 items-center justify-center rounded-full border border-line bg-surface font-body text-small font-semibold text-muted" data-step-dot>2</span>
+              <span class="hidden font-body text-eyebrow font-semibold tracking-[0.12em] text-muted sm:inline">ΠΟΤΕ</span>
+            </li>
+            <li class="h-px flex-1 bg-line" aria-hidden="true"></li>
+            <li class="flex items-center gap-2" data-step-indicator="3">
+              <span class="flex size-8 items-center justify-center rounded-full border border-line bg-surface font-body text-small font-semibold text-muted" data-step-dot>3</span>
+              <span class="hidden font-body text-eyebrow font-semibold tracking-[0.12em] text-muted sm:inline">ΣΤΟΙΧΕΙΑ</span>
+            </li>
+          </ol>
+
+          <form novalidate data-booking-form class="space-y-6">
+            <!-- Step 1 -->
+            <fieldset data-step-panel="1" class="m-0 border-0 p-0">
+              <legend class="float-left mb-4 w-full font-display text-h3 text-ink">Επιλέξτε υπηρεσία</legend>
+              <div class="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {
+                  services.map((s, i) => (
+                    <label class="flex cursor-pointer flex-col gap-1 rounded border border-line bg-surface p-4 has-[:checked]:border-action has-[:checked]:shadow-ambient">
+                      <span class="flex items-start gap-3">
+                        <input
+                          type="radio"
+                          name="service"
+                          value={s.data.title}
+                          class="mt-1 size-4 accent-[var(--color-action)]"
+                          required
+                          checked={i === 0}
+                        />
+                        <span>
+                          <span class="block font-body text-base font-semibold text-ink">{s.data.title}</span>
+                          <span class="block font-body text-caption text-muted">{s.data.shortDescription}</span>
+                        </span>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <div class="mt-6 flex justify-end">
+                <button
+                  type="button"
+                  data-next
+                  class="inline-flex min-h-11 items-center rounded bg-action px-6 py-3 font-body text-small font-semibold text-surface hover:bg-action-hover"
+                >
+                  Συνέχεια →
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset data-step-panel="2" class="m-0 hidden border-0 p-0" hidden>
+              <legend class="float-left mb-4 w-full font-display text-h3 text-ink">Πότε σας εξυπηρετεί;</legend>
+              <div class="clear-both space-y-6">
+                <div>
+                  <span class="mb-2 block font-body text-small font-semibold text-ink" id="slots-label">
+                    Προτιμώμενες ώρες (έως 3)
+                  </span>
+                  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-labelledby="slots-label">
+                    {
+                      weekdays.flatMap((day) =>
+                        practice.hours
+                          .filter((h) => h.days.includes(day))
+                          .map((h) => {
+                            const value = `${dayLabel(day)} ${h.open}–${h.close}`;
+                            return (
+                              <label class="flex cursor-pointer items-center gap-3 rounded border border-line bg-surface p-3 has-[:checked]:border-action">
+                                <input
+                                  type="checkbox"
+                                  name="slots"
+                                  value={value}
+                                  class="size-4 accent-[var(--color-action)]"
+                                  data-slot
+                                />
+                                <span class="font-body text-small text-ink">{value}</span>
+                                <span
+                                  class="ml-auto hidden size-6 items-center justify-center rounded-full bg-action font-body text-caption font-bold text-surface data-[on]:flex"
+                                  data-ordinal
+                                  hidden
+                                ></span>
+                              </label>
+                            );
+                          }),
+                      )
+                    }
+                  </div>
+                  <p class="mt-2 m-0 font-body text-caption text-muted" data-slots-hint>
+                    Επιλέξτε έως τρεις προτιμήσεις με σειρά προτεραιότητας.
+                  </p>
+                  <p class="mt-1 hidden m-0 font-body text-caption text-error" data-slots-error role="alert">
+                    Επιλέξτε τουλάχιστον μία προτίμηση (μέχρι τρεις).
+                  </p>
+                </div>
+              </div>
+              <div class="mt-6 flex justify-between gap-3">
+                <button
+                  type="button"
+                  data-back
+                  class="inline-flex min-h-11 items-center rounded border border-line px-6 py-3 font-body text-small font-semibold text-ink hover:bg-page"
+                >
+                  ← Πίσω
+                </button>
+                <button
+                  type="button"
+                  data-next
+                  class="inline-flex min-h-11 items-center rounded bg-action px-6 py-3 font-body text-small font-semibold text-surface hover:bg-action-hover"
+                >
+                  Συνέχεια →
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset data-step-panel="3" class="m-0 hidden border-0 p-0" hidden>
+              <legend class="float-left mb-4 w-full font-display text-h3 text-ink">Στοιχεία επικοινωνίας</legend>
+              <div class="clear-both space-y-5">
+                <div>
+                  <label for="name" class="mb-1.5 block font-body text-small font-semibold text-ink">
+                    Ονοματεπώνυμο *
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    class="w-full min-h-11 rounded border border-line bg-surface px-3 font-body text-base text-ink"
+                  />
+                </div>
+                <div>
+                  <label for="phone" class="mb-1.5 block font-body text-small font-semibold text-ink">
+                    Τηλέφωνο *
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                    class="w-full min-h-11 rounded border border-line bg-surface px-3 font-body text-base text-ink"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="mb-1.5 block font-body text-small font-semibold text-ink">
+                    Email (προαιρετικό)
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    class="w-full min-h-11 rounded border border-line bg-surface px-3 font-body text-base text-ink"
+                  />
+                </div>
+                <div>
+                  <label for="comment" class="mb-1.5 block font-body text-small font-semibold text-ink">
+                    Σχόλιο (προαιρετικό)
+                  </label>
+                  <textarea
+                    id="comment"
+                    name="comment"
+                    rows="4"
+                    class="w-full rounded border border-line bg-surface px-3 py-2 font-body text-base text-ink"
+                  ></textarea>
+                  <p class="mt-1.5 m-0 font-body text-caption text-muted">
+                    Μην περιγράφετε συμπτώματα ή ιατρικό ιστορικό εδώ. Μόνο πρακτικές πληροφορίες
+                    (π.χ. προτίμηση κλήσης το απόγευμα).
+                  </p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <input
+                    id="privacy"
+                    name="privacy"
+                    type="checkbox"
+                    required
+                    class="mt-1 size-4 accent-[var(--color-action)]"
+                  />
+                  <label for="privacy" class="font-body text-small text-ink">
+                    Συμφωνώ με την επεξεργασία των στοιχείων επικοινωνίας σύμφωνα με την
+                    <a href="/privacy" class="text-accent no-underline hover:text-accent-hover">Πολιτική Απορρήτου</a>.
+                  </label>
+                </div>
+              </div>
+              <div class="mt-6 flex justify-between gap-3">
+                <button
+                  type="button"
+                  data-back
+                  class="inline-flex min-h-11 items-center rounded border border-line px-6 py-3 font-body text-small font-semibold text-ink hover:bg-page"
+                >
+                  ← Πίσω
+                </button>
+                <button
+                  type="submit"
+                  class="inline-flex min-h-11 items-center rounded bg-action px-6 py-3 font-body text-small font-semibold text-surface hover:bg-action-hover"
+                >
+                  Αποστολή αιτήματος
+                </button>
+              </div>
+            </fieldset>
+          </form>
+
+          <!-- Success (same page) -->
+          <div data-success class="hidden rounded border border-line bg-surface p-8 shadow-ambient" hidden>
+            <h2 class="font-display text-h2 text-ink m-0">Το αίτημα καταχωρήθηκε τοπικά</h2>
+            <p class="mt-4 font-body text-base text-muted max-w-[68ch]">
+              Σε αυτή την έκδοση προτύπου δεν αποστέλλεται ακόμα στο ιατρείο. Θα σας καλέσουμε
+              όταν συνδεθεί το πραγματικό endpoint. <strong class="text-ink">Δεν αποτελεί
+              επιβεβαιωμένο ραντεβού</strong> — καμία κράτηση θέσης, κανένας αριθμός επιβεβαίωσης.
+            </p>
+            <a
+              href="/"
+              class="mt-6 inline-flex min-h-11 items-center rounded bg-action px-6 py-3 font-body text-small font-semibold text-surface no-underline hover:bg-action-hover"
+            >
+              Επιστροφή στην αρχική
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="sticky top-[100px] rounded border border-line bg-page p-6 space-y-5">
+          <p class="m-0 font-body text-[11px] font-semibold tracking-widest text-muted">
+            ΣΥΝΟΨΗ ΑΙΤΗΜΑΤΟΣ
+          </p>
+          <div>
+            <p class="m-0 font-body text-eyebrow font-semibold tracking-[0.12em] text-muted">ΥΠΗΡΕΣΙΑ</p>
+            <p class="m-0 mt-1 font-body text-base text-ink" data-summary-service>
+              {services[0]?.data.title ?? '—'}
+            </p>
+          </div>
+          <div>
+            <p class="m-0 font-body text-eyebrow font-semibold tracking-[0.12em] text-muted">ΠΡΟΤΙΜΗΣΗ ΩΡΑΣ</p>
+            <p class="m-0 mt-1 font-body text-base text-ink whitespace-pre-line" data-summary-slots>—</p>
+          </div>
+          <div>
+            <p class="m-0 font-body text-eyebrow font-semibold tracking-[0.12em] text-muted">ΑΣΘΕΝΗΣ</p>
+            <p class="m-0 mt-1 font-body text-base text-ink" data-summary-name>—</p>
+          </div>
+          <p class="m-0 border-t border-line pt-4 font-body text-caption text-muted">
+            Το αίτημα αυτό δεν αποτελεί οριστική κράτηση. Η επιβεβαίωση γίνεται τηλεφωνικά από το ιατρείο.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Page>
+
+<script>
+  function initBooking() {
+    const root = document.querySelector('[data-booking]');
+    if (!(root instanceof HTMLElement)) return;
+    if (root.dataset.ready === '1') return;
+    root.dataset.ready = '1';
+
+    const form = root.querySelector('[data-booking-form]');
+    const success = root.querySelector('[data-success]');
+    if (!(form instanceof HTMLFormElement) || !(success instanceof HTMLElement)) return;
+
+    let step = 1;
+    const maxStep = 3;
+
+    const panels = () =>
+      [...root.querySelectorAll('[data-step-panel]')].filter(
+        (el): el is HTMLElement => el instanceof HTMLElement,
+      );
+
+    const indicators = () =>
+      [...root.querySelectorAll('[data-step-indicator]')].filter(
+        (el): el is HTMLElement => el instanceof HTMLElement,
+      );
+
+    function announce(msg: string) {
+      let live = root.querySelector('[data-live]');
+      if (!live) {
+        live = document.createElement('div');
+        live.setAttribute('data-live', '');
+        live.setAttribute('role', 'status');
+        live.setAttribute('aria-live', 'polite');
+        live.className = 'sr-only';
+        root.prepend(live);
+      }
+      live.textContent = msg;
+    }
+
+    function renderStep() {
+      panels().forEach((panel) => {
+        const n = Number(panel.dataset.stepPanel);
+        const on = n === step;
+        panel.classList.toggle('hidden', !on);
+        panel.hidden = !on;
+      });
+
+      indicators().forEach((ind) => {
+        const n = Number(ind.dataset.stepIndicator);
+        const dot = ind.querySelector('[data-step-dot]');
+        const label = ind.querySelector('span:last-child');
+        const active = n === step;
+        const done = n < step;
+        if (dot instanceof HTMLElement) {
+          dot.className = active || done
+            ? 'flex size-8 items-center justify-center rounded-full bg-action font-body text-small font-semibold text-surface'
+            : 'flex size-8 items-center justify-center rounded-full border border-line bg-surface font-body text-small font-semibold text-muted';
+        }
+        if (label instanceof HTMLElement && label !== dot) {
+          label.classList.toggle('text-ink', active || done);
+          label.classList.toggle('text-muted', !(active || done));
+        }
+      });
+
+      const names = ['Εξέταση', 'Πότε', 'Στοιχεία'];
+      announce(`Βήμα ${step} από ${maxStep}: ${names[step - 1]}`);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const service = form.querySelector<HTMLInputElement>('input[name="service"]:checked');
+      const name = form.querySelector<HTMLInputElement>('#name');
+      const slots = [...form.querySelectorAll<HTMLInputElement>('input[name="slots"]:checked')].map(
+        (el) => el.value,
+      );
+
+      const sEl = root.querySelector('[data-summary-service]');
+      const slEl = root.querySelector('[data-summary-slots]');
+      const nEl = root.querySelector('[data-summary-name]');
+      if (sEl) sEl.textContent = service?.value || '—';
+      if (slEl) slEl.textContent = slots.length ? slots.map((s, i) => `${i + 1}. ${s}`).join('\n') : '—';
+      if (nEl) nEl.textContent = name?.value?.trim() || '—';
+    }
+
+    function syncSlotOrdinals() {
+      const checked = [...form.querySelectorAll<HTMLInputElement>('input[data-slot]:checked')];
+      form.querySelectorAll<HTMLInputElement>('input[data-slot]').forEach((input) => {
+        const label = input.closest('label');
+        const badge = label?.querySelector('[data-ordinal]');
+        if (!(badge instanceof HTMLElement)) return;
+        const idx = checked.indexOf(input);
+        if (idx >= 0) {
+          badge.hidden = false;
+          badge.textContent = String(idx + 1);
+          badge.classList.remove('hidden');
+          badge.classList.add('flex');
+        } else {
+          badge.hidden = true;
+          badge.textContent = '';
+          badge.classList.add('hidden');
+          badge.classList.remove('flex');
+        }
+      });
+    }
+
+    form.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t instanceof HTMLInputElement && t.matches('[data-slot]')) {
+        const checked = form.querySelectorAll('input[data-slot]:checked');
+        if (checked.length > 3 && t.checked) {
+          t.checked = false;
+        }
+        syncSlotOrdinals();
+      }
+      updateSummary();
+    });
+
+    form.addEventListener('input', updateSummary);
+
+    root.querySelectorAll('[data-next]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (step === 1) {
+          const service = form.querySelector('input[name="service"]:checked');
+          if (!service) return;
+        }
+        if (step === 2) {
+          const slots = form.querySelectorAll('input[name="slots"]:checked');
+          const err = root.querySelector('[data-slots-error]');
+          if (slots.length < 1 || slots.length > 3) {
+            err?.classList.remove('hidden');
+            return;
+          }
+          err?.classList.add('hidden');
+        }
+        if (step < maxStep) {
+          step += 1;
+          renderStep();
+        }
+      });
+    });
+
+    root.querySelectorAll('[data-back]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (step > 1) {
+          step -= 1;
+          renderStep();
+        }
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      form.classList.add('hidden');
+      form.hidden = true;
+      success.classList.remove('hidden');
+      success.hidden = false;
+      announce('Το αίτημα καταχωρήθηκε. Δεν αποτελεί επιβεβαιωμένο ραντεβού.');
+      window.location.hash = '';
+      // Optional soft navigate for bookmarkable thank-you
+      history.replaceState(null, '', '/thank-you');
+    });
+
+    renderStep();
+    syncSlotOrdinals();
+  }
+
+  initBooking();
+  document.addEventListener('astro:page-load', initBooking);
+</script>

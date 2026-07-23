@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- COLOUR: these nine are the entire palette ---- */
+  --color-page: #F4F6F7; /* page background — cool pale grey, not white */
+  --color-surface: #FFFFFF; /* cards, sticky sidebar, form panels */
+  --color-warm: #E9E3DA; /* full-bleed "quiet zone" section blocks */
+  --color-ink: #16232E; /* ALL text and headings */
+  --color-muted: #5A6B75; /* captions, metadata, helper text */
+  --color-line: #D6DDE1; /* every border and rule in the project */
+  --color-action: #1F4E5F; /* primary buttons, mobile call bar */
+  --color-accent: #7B2D3B; /* links, ECG rule, eyebrows — NEVER large fills */
+  --color-error: #BA1A1A; /* form validation text ONLY */
+
+  /* hovers are derived, not new colours */
+  --color-action-hover: #163D4B;
+  --color-accent-hover: #632330;
+
+  /* ---- TYPE: these two families are the entire type system ---- */
+  --font-display: "Source Serif 4 Variable", Georgia, serif;
+  --font-body: "Source Sans 3 Variable", system-ui, sans-serif;
+
+  --text-h1: 2.75rem;
+  --text-h1--line-height: 1.2;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 1.3;
+  --text-h3: 1.3125rem;
+  --text-h3--line-height: 1.4;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.7;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.6;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1;
+
+  --radius-DEFAULT: 4px;
+  --shadow-ambient: 0 8px 24px rgb(22 35 46 / 0.06);
+
+  --spacing-gutter: 1.5rem;
+  --spacing-section: 5rem;
+  --spacing-section-mobile: 3.5rem;
+  --spacing-margin-mobile: 1rem;
+  --spacing-margin-desktop: 2.5rem;
+  --container-max: 70rem; /* 1120px */
+  --sidebar-width: 20rem; /* 320px */
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-page);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --text-h1: 2rem;
+      --text-h2: 1.625rem;
+    }
+  }
+}

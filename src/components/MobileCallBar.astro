@@ -1,0 +1,30 @@
+---
+import IconPhone from './icons/IconPhone.astro';
+import IconCalendar from './icons/IconCalendar.astro';
+import { primaryPhone, telHref } from '../config/practice';
+
+const phone = primaryPhone();
+---
+
+<nav
+  class="fixed inset-x-0 bottom-0 z-50 flex md:hidden border-t border-surface/10 bg-action shadow-ambient"
+  aria-label="Γρήγορη επικοινωνία"
+>
+  <a
+    href={telHref(phone.number)}
+    class="flex flex-1 items-center justify-center gap-2 py-4 text-surface border-r border-surface/10 min-h-11 text-base no-underline hover:bg-action-hover transition-colors"
+  >
+    <IconPhone class="size-5" />
+    <span class="font-body text-eyebrow font-semibold tracking-[0.12em]">ΚΛΗΣΗ</span>
+  </a>
+  <a
+    href="/rantevou"
+    class="flex flex-1 items-center justify-center gap-2 py-4 min-h-11 text-base no-underline bg-action-hover text-surface hover:opacity-95 transition-opacity"
+  >
+    <IconCalendar class="size-5" />
+    <span class="font-body text-eyebrow font-semibold tracking-[0.12em]">ΡΑΝΤΕΒΟΥ</span>
+  </a>
+</nav>
+
+<!-- Spacer so footer last row stays above the bar on mobile -->
+<div class="h-16 md:hidden" aria-hidden="true" data-mobile-call-spacer></div>

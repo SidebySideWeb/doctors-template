@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import doctorPhoto from '../assets/doctor.png';
+import { practice } from '../config/practice';
+
+interface Props {
+  class?: string;
+  /** object-fit position */
+  widths?: number[];
+  sizes?: string;
+}
+
+const {
+  class: className = '',
+  widths = [400, 640, 800],
+  sizes = '(max-width: 768px) 100vw, 400px',
+} = Astro.props;
+---
+
+<Image
+  src={doctorPhoto}
+  alt={practice.doctor.fullName}
+  widths={widths}
+  sizes={sizes}
+  class:list={['h-full w-full object-cover object-[center_20%]', className]}
+  loading="eager"
+  decoding="async"
+/>

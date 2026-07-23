@@ -1,0 +1,143 @@
+---
+import Page from '../layouts/Page.astro';
+import EcgRule from '../components/EcgRule.astro';
+import PracticalCard from '../components/PracticalCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import HoursTable from '../components/HoursTable.astro';
+import MapConsent from '../components/MapConsent.astro';
+import DoctorPhoto from '../components/DoctorPhoto.astro';
+import Timeline from '../components/Timeline.astro';
+import { getCollection } from 'astro:content';
+import { practice, fullAddress } from '../config/practice';
+
+const services = (await getCollection('services'))
+  .filter((s) => !s.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const timeline = practice.doctor.career.slice(0, 3);
+---
+
+<Page
+  title={`${practice.siteName} · ${practice.doctor.credentials}`}
+  description={practice.home.lead}
+>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile pt-10 md:px-margin-desktop md:pt-16">
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <div class="lg:col-span-8 space-y-section-mobile md:space-y-section">
+        <!-- Hero 7/5-ish: text + portrait placeholder -->
+        <section class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-gutter">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="m-0 font-body text-eyebrow font-semibold tracking-[0.12em] text-accent">
+              {practice.home.eyebrow}
+            </p>
+            <h1 class="font-display text-h1 text-ink m-0">{practice.home.headline}</h1>
+            <p class="font-body text-lead text-muted m-0 max-w-2xl">{practice.home.lead}</p>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 pt-2">
+              <a
+                href="/rantevou"
+                class="inline-flex min-h-11 items-center justify-center rounded bg-action px-8 py-4 font-body text-base font-semibold text-surface no-underline hover:bg-action-hover"
+              >
+                Κλείστε ραντεβού
+              </a>
+              <a
+                href="#services"
+                class="inline-flex min-h-11 items-center justify-center border-b border-action/30 font-body text-base font-semibold text-action no-underline hover:border-action sm:border-b"
+              >
+                Δείτε τις υπηρεσίες
+              </a>
+            </div>
+            <ul class="m-0 mt-6 grid list-none grid-cols-1 gap-3 border-t border-line p-0 pt-6 sm:grid-cols-1">
+              {
+                practice.home.trustPoints.map((point) => (
+                  <li class="flex items-start gap-2 font-body text-caption text-muted">
+                    <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="aspect-[4/5] w-full overflow-hidden rounded border border-line shadow-ambient">
+              <DoctorPhoto />
+            </div>
+          </div>
+        </section>
+
+        <EcgRule />
+
+        <section id="services" class="scroll-mt-24">
+          <h2 class="font-display text-h2 text-ink m-0 mb-8">Τι γίνεται στο ιατρείο</h2>
+          <div class="grid grid-cols-1 gap-gutter md:grid-cols-2">
+            {
+              services.map((s) => (
+                <ServiceCard
+                  title={s.data.title}
+                  description={s.data.shortDescription}
+                  href={`/ypiresies/${s.id}/`}
+                />
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-[100px]">
+          <PracticalCard />
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Doctor warm block — full bleed -->
+  <section class="mt-section-mobile bg-warm py-section-mobile md:mt-section md:py-section">
+    <div class="mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-gutter px-margin-mobile md:px-margin-desktop lg:grid-cols-12">
+      <div class="lg:col-span-7 lg:pr-8">
+        <p class="m-0 mb-6 font-body text-eyebrow font-semibold tracking-[0.12em] text-accent">
+          Ο ΙΑΤΡΟΣ
+        </p>
+        <p class="m-0 mb-8 font-display text-[1.5rem] leading-relaxed text-ink md:text-h3">
+          {practice.doctor.bio}
+        </p>
+        <a
+          href="/iatros"
+          class="inline-flex items-center font-body text-base font-semibold text-accent no-underline border-b border-accent/30 hover:border-accent"
+        >
+          Πλήρες βιογραφικό και επιστημονικό έργο <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="lg:col-span-5">
+        <Timeline items={[...timeline]} ringClass="ring-warm" emptyDotClass="bg-warm" />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <h2 class="font-display text-h2 text-ink m-0 mb-8">Ωράριο &amp; τοποθεσία</h2>
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <HoursTable />
+      </div>
+      <div class="lg:col-span-7 space-y-4">
+        <MapConsent />
+        <p class="m-0 font-body text-base font-semibold text-ink">{fullAddress()}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-page py-12">
+    <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile text-center md:px-margin-desktop">
+      <p class="m-0 mb-8 font-body text-[11px] font-semibold tracking-[0.2em] text-muted">
+        ΠΙΣΤΟΠΟΙΗΣΕΙΣ &amp; ΣΥΝΕΡΓΑΣΙΕΣ
+      </p>
+      <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-10 p-0 opacity-50 grayscale md:gap-16">
+        {
+          practice.affiliations.map((name) => (
+            <li class="font-display text-h3 font-bold text-ink">{name}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,135 @@
+---
+/**
+ * Vertical timeline with scroll-linked fill (draws down on scroll, undraws on scroll up).
+ */
+interface Item {
+  period: string;
+  title: string;
+  detail?: string;
+}
+
+interface Props {
+  items: Item[];
+  /** Ring color behind dots — match section background */
+  ringClass?: string;
+  /** Empty (unfilled) dot fill — match section background */
+  emptyDotClass?: string;
+  class?: string;
+}
+
+const {
+  items,
+  ringClass = 'ring-page',
+  emptyDotClass = 'bg-page',
+  class: className = '',
+} = Astro.props;
+---
+
+<ol
+  class:list={['timeline relative m-0 list-none space-y-8 p-0 pl-8', className]}
+  data-timeline
+>
+  <div class="timeline__track absolute left-[5px] top-1 bottom-1 w-[2px] bg-accent/20" aria-hidden="true">
+    <div class="timeline__fill absolute inset-x-0 top-0 w-full origin-top bg-accent" data-timeline-fill></div>
+  </div>
+  {
+    items.map((item) => (
+      <li class="timeline__item relative" data-timeline-item>
+        <span
+          class:list={[
+            'timeline__dot absolute -left-[27px] top-1.5 size-3 rounded-full border-2 border-accent ring-4',
+            ringClass,
+            emptyDotClass,
+          ]}
+          data-timeline-dot
+          aria-hidden="true"
+        />
+        <span class="block font-body text-small font-semibold text-accent">{item.period}</span>
+        <p class="m-0 font-body text-base font-semibold text-ink">{item.title}</p>
+        {item.detail && <p class="m-0 font-body text-caption text-muted">{item.detail}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline__fill {
+    height: 0%;
+    will-change: height;
+  }
+
+  .timeline__dot {
+    transition: background-color 0.15s ease;
+  }
+
+  .timeline__item.is-active .timeline__dot {
+    background-color: var(--color-accent) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline__fill {
+      height: 100% !important;
+    }
+    .timeline__dot {
+      background-color: var(--color-accent) !important;
+    }
+  }
+</style>
+
+<script>
+  const TIMELINE_KEY = '__doctorTimelineBound';
+
+  function progressThrough(el: Element): number {
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const start = vh * 0.9;
+    const end = vh * 0.25;
+    const raw = (start - rect.top) / (start - end + rect.height * 0.35);
+    return Math.min(1, Math.max(0, raw));
+  }
+
+  function updateTimelines() {
+    document.querySelectorAll('[data-timeline]').forEach((timeline) => {
+      if (!(timeline instanceof HTMLElement)) return;
+      const fill = timeline.querySelector('[data-timeline-fill]');
+      const items = [...timeline.querySelectorAll('[data-timeline-item]')];
+      if (!(fill instanceof HTMLElement)) return;
+
+      const p = progressThrough(timeline);
+      fill.style.height = `${(p * 100).toFixed(2)}%`;
+
+      const track = timeline.querySelector('.timeline__track');
+      const trackRect = track?.getBoundingClientRect();
+      const fillBottom = trackRect ? trackRect.top + trackRect.height * p : 0;
+
+      items.forEach((item) => {
+        const dot = item.querySelector('[data-timeline-dot]');
+        if (!(dot instanceof HTMLElement)) return;
+        const dotMid = dot.getBoundingClientRect().top + dot.offsetHeight / 2;
+        item.classList.toggle('is-active', fillBottom >= dotMid - 2);
+      });
+    });
+  }
+
+  function initTimelines() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!(window as unknown as Record<string, boolean>)[TIMELINE_KEY]) {
+      (window as unknown as Record<string, boolean>)[TIMELINE_KEY] = true;
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateTimelines();
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    }
+    updateTimelines();
+  }
+
+  initTimelines();
+  document.addEventListener('astro:page-load', initTimelines);
+</script>

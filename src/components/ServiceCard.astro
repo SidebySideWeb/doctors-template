@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  icon?: string;
+}
+
+const { title, description, href } = Astro.props;
+---
+
+<article class="flex flex-col gap-4 rounded border border-line bg-surface p-6 shadow-ambient md:p-7">
+  <div
+    class="flex size-12 items-center justify-center rounded border border-line bg-page text-action"
+    aria-hidden="true"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M3 12h4l2-5 3 10 2-5h7"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+  <h3 class="font-display text-h3 text-ink m-0">{title}</h3>
+  <p class="font-body text-caption text-muted m-0 flex-1 line-clamp-3">{description}</p>
+  <a
+    href={href}
+    class="mt-auto inline-flex items-center gap-1 font-body text-small font-semibold text-accent no-underline hover:text-accent-hover"
+  >
+    Περισσότερα <span aria-hidden="true">→</span>
+  </a>
+</article>

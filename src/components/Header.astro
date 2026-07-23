@@ -1,0 +1,97 @@
+---
+import { practice } from '../config/practice';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header
+  class="sticky top-0 z-50 h-[72px] border-b border-line bg-surface shadow-ambient"
+>
+  <div
+    class="mx-auto flex h-full max-w-[var(--container-max)] items-center justify-between px-margin-mobile md:px-margin-desktop"
+  >
+    <a href="/" class="flex flex-col no-underline text-ink hover:opacity-90">
+      <span class="font-display text-[17px] font-bold leading-tight tracking-tight">
+        {practice.brandMark}
+      </span>
+      <span class="font-body text-[11px] font-medium tracking-wider text-muted">
+        {practice.doctor.credentials}
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1" aria-label="Κύρια πλοήγηση">
+      {
+        practice.nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'font-body text-small font-semibold tracking-wide px-3 py-2 no-underline transition-colors',
+              isActive(item.href)
+                ? 'text-action border-b-2 border-action'
+                : 'text-muted hover:text-action',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="/rantevou"
+      class="hidden sm:inline-flex items-center justify-center rounded bg-action px-5 py-2.5 font-body text-small font-semibold text-surface no-underline hover:bg-action-hover transition-colors min-h-11"
+    >
+      Κλείστε ραντεβού
+    </a>
+
+    <details class="relative md:hidden">
+      <summary
+        class="list-none flex size-11 items-center justify-center rounded border border-line cursor-pointer text-ink"
+        aria-label="Μενού"
+      >
+        <span class="sr-only">Άνοιγμα μενού</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </summary>
+      <div
+        class="absolute right-0 mt-2 w-56 rounded border border-line bg-surface p-2 shadow-ambient"
+      >
+        {
+          practice.nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'block rounded px-3 py-3 font-body text-base no-underline',
+                isActive(item.href) ? 'text-action font-semibold' : 'text-ink hover:bg-page',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href="/rantevou"
+          class="mt-1 block rounded bg-action px-3 py-3 text-center font-body text-small font-semibold text-surface no-underline"
+        >
+          Κλείστε ραντεβού
+        </a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

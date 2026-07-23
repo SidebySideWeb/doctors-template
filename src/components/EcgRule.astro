@@ -1,0 +1,163 @@
+---
+/**
+ * Signature ECG section divider — full-width stroke with a P–QRS–T complex.
+ * Plays draw animation when it enters the viewport; resets when it leaves;
+ * replays the next time it is on screen.
+ */
+interface Props {
+  /** @deprecated Full-width SVG — ignored */
+  width?: number;
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const VB_W = 600;
+const VB_H = 24;
+const PATH =
+  'M0 12 H150 L158 10 L166 12 H178 L188 3 L198 21 L208 7 L216 12 H280 L292 8 L308 16 L320 10 L328 12 H600';
+---
+
+<div
+  class:list={['ecg-rule', className]}
+  role="separator"
+  aria-hidden="true"
+  data-ecg
+>
+  <svg
+    class="ecg-rule__svg"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={`0 0 ${VB_W} ${VB_H}`}
+    preserveAspectRatio="none"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      class="ecg-rule__path"
+      data-ecg-path
+      d={PATH}
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+</div>
+
+<style>
+  .ecg-rule {
+    width: 100%;
+    height: 1.5rem;
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+  }
+
+  .ecg-rule__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ecg-rule__path {
+    fill: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ecg-rule__path {
+      transition: stroke-dashoffset 1.1s ease-out;
+    }
+
+    .ecg-rule:not(.is-drawing) .ecg-rule__path {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const ECG_KEY = '__doctorEcgObserver';
+
+  function preparePath(path: SVGPathElement) {
+    if (path.dataset.ready === '1') return Number(path.dataset.length);
+    const length = path.getTotalLength();
+    path.dataset.length = String(length);
+    path.dataset.ready = '1';
+    path.style.strokeDasharray = `${length}`;
+    path.style.strokeDashoffset = `${length}`;
+    return length;
+  }
+
+  function reset(root: HTMLElement, path: SVGPathElement) {
+    root.classList.remove('is-drawing');
+    const length = preparePath(path);
+    path.style.transition = 'none';
+    path.style.strokeDashoffset = `${length}`;
+    void path.getBoundingClientRect();
+    path.style.transition = '';
+  }
+
+  function draw(root: HTMLElement, path: SVGPathElement) {
+    preparePath(path);
+    root.classList.add('is-drawing');
+    requestAnimationFrame(() => {
+      path.style.strokeDashoffset = '0';
+    });
+  }
+
+  function initEcg() {
+    const nodes = [...document.querySelectorAll('[data-ecg]')].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+    );
+    if (!nodes.length) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      nodes.forEach((root) => {
+        const path = root.querySelector('[data-ecg-path]');
+        if (!(path instanceof SVGPathElement)) return;
+        preparePath(path);
+        path.style.strokeDashoffset = '0';
+        root.classList.add('is-drawing');
+      });
+      return;
+    }
+
+    const prev = (window as unknown as { [ECG_KEY]?: IntersectionObserver })[ECG_KEY];
+    if (prev) prev.disconnect();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const root = entry.target;
+          if (!(root instanceof HTMLElement)) return;
+          const path = root.querySelector('[data-ecg-path]');
+          if (!(path instanceof SVGPathElement)) return;
+
+          if (entry.isIntersecting) {
+            draw(root, path);
+          } else {
+            reset(root, path);
+          }
+        });
+      },
+      {
+        threshold: 0.35,
+        rootMargin: '0px 0px -5% 0px',
+      },
+    );
+
+    nodes.forEach((root) => {
+      const path = root.querySelector('[data-ecg-path]');
+      if (path instanceof SVGPathElement) reset(root, path);
+      observer.observe(root);
+    });
+
+    (window as unknown as { [ECG_KEY]: IntersectionObserver })[ECG_KEY] = observer;
+  }
+
+  initEcg();
+  document.addEventListener('astro:page-load', initEcg);
+</script>

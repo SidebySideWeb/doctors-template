@@ -1,0 +1,97 @@
+---
+import {
+  practice,
+  formatPhone,
+  telHref,
+  primaryPhone,
+} from '../config/practice';
+
+const phone = primaryPhone();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-surface pt-section pb-12">
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile md:px-margin-desktop">
+    <div class="mb-section grid grid-cols-1 gap-gutter md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <span class="mb-6 block font-display text-h3 font-bold text-surface">
+          {practice.brandMark}
+        </span>
+        <p class="font-body text-caption leading-relaxed text-muted">
+          {practice.footerBlurb}
+        </p>
+      </div>
+
+      <div>
+        <span class="mb-6 block font-body text-small font-semibold text-surface">Πλοήγηση</span>
+        <ul class="m-0 list-none space-y-3 p-0">
+          {
+            practice.nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="font-body text-small text-muted no-underline transition-colors hover:text-surface"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <span class="mb-6 block font-body text-small font-semibold text-surface">Υπηρεσίες</span>
+        <ul class="m-0 list-none space-y-3 p-0">
+          <li>
+            <a href="/ypiresies" class="font-body text-small text-muted no-underline hover:text-surface">
+              Όλες οι υπηρεσίες
+            </a>
+          </li>
+          <li>
+            <a href="/arthra" class="font-body text-small text-muted no-underline hover:text-surface">
+              Άρθρα ασθενών
+            </a>
+          </li>
+          <li>
+            <a href="/rantevou" class="font-body text-small text-muted no-underline hover:text-surface">
+              Αίτημα ραντεβού
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="mb-6 block font-body text-small font-semibold text-surface">Επικοινωνία</span>
+        <p class="mb-2 font-body text-small text-muted">
+          {practice.contact.address.street}, {practice.contact.address.area}
+        </p>
+        <p class="mb-2 font-body text-small text-muted">
+          T:{' '}
+          <a href={telHref(phone.number)} class="text-muted no-underline hover:text-surface">
+            {formatPhone(phone.number)}
+          </a>
+        </p>
+        <p class="font-body text-small text-muted">
+          E:{' '}
+          <a href={`mailto:${practice.contact.email}`} class="text-muted no-underline hover:text-surface">
+            {practice.contact.email}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-col items-start justify-between gap-4 border-t border-surface/10 pt-8 md:flex-row md:items-center"
+    >
+      <p class="m-0 font-body text-[12px] text-muted">
+        © {year} {practice.siteName} · {practice.doctor.credentials}. Με την επιφύλαξη παντός δικαιώματος.
+      </p>
+      <div class="flex gap-6">
+        <a href="/privacy" class="font-body text-[12px] text-muted no-underline hover:text-surface">
+          Πολιτική Απορρήτου
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

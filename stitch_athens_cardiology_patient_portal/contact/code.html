@@ -1,0 +1,380 @@
+<!DOCTYPE html><html class="light" lang="el"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Επικοινωνία &amp; Ραντεβού | ΚΑΡΔΙΟΛΟΓΙΚΟ ΑΘΗΝΩΝ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#41484b",
+                    "secondary-fixed-dim": "#ffb2ba",
+                    "on-secondary-fixed-variant": "#7a2c3a",
+                    "surface-tint": "#376476",
+                    "secondary": "#984351",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#dceaf9",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f7f9ff",
+                    "primary-container": "#1f4e5f",
+                    "surface-variant": "#d6e4f3",
+                    "on-secondary-container": "#782b39",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#a0cde1",
+                    "tertiary-fixed": "#e8e2d9",
+                    "on-tertiary-fixed-variant": "#494640",
+                    "secondary-fixed": "#ffd9dc",
+                    "surface-dim": "#cedceb",
+                    "on-primary-container": "#92bed2",
+                    "primary-fixed": "#bce9fe",
+                    "on-tertiary-fixed": "#1d1b16",
+                    "inverse-surface": "#25323d",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#d6e4f3",
+                    "inverse-on-surface": "#e7f2ff",
+                    "background": "#f7f9ff",
+                    "on-secondary-fixed": "#400011",
+                    "surface-bright": "#f7f9ff",
+                    "secondary-container": "#fe95a3",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#cbc6bd",
+                    "on-primary-fixed": "#001f29",
+                    "on-primary-fixed-variant": "#1d4c5d",
+                    "on-error": "#ffffff",
+                    "on-surface": "#101d28",
+                    "tertiary": "#34322c",
+                    "primary": "#003747",
+                    "outline-variant": "#c1c7cc",
+                    "outline": "#71787c",
+                    "surface-container-low": "#ecf4ff",
+                    "surface-container": "#e2efff",
+                    "inverse-primary": "#a0cde1",
+                    "tertiary-container": "#4b4842",
+                    "on-tertiary-container": "#bcb7ae",
+                    "on-background": "#101d28"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "max_width": "1120px",
+                    "margin_desktop": "40px",
+                    "columns": "12",
+                    "margin_mobile": "16px",
+                    "sidebar_width": "320px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["\"Source Serif 4\""],
+                    "headline-lg": ["\"Source Serif 4\""],
+                    "body-lg": ["Public Sans"],
+                    "headline-sm": ["\"Source Serif 4\""],
+                    "headline-md": ["\"Source Serif 4\""],
+                    "eyebrow": ["Public Sans"],
+                    "caption": ["Public Sans"],
+                    "body-md": ["Public Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["44px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["17px", {"lineHeight": "1.65", "fontWeight": "400"}],
+                    "headline-sm": ["21px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-md": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "eyebrow": ["12px", {"lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                    "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F4F6F7; }
+        .ecg-rule {
+            height: 2px;
+            background: #7B2D3B;
+            position: relative;
+            overflow: visible;
+        }
+        .ecg-rule::before {
+            content: "";
+            position: absolute;
+            left: 15%;
+            top: -10px;
+            width: 60px;
+            height: 20px;
+            background-color: #F4F6F7;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='20' viewBox='0 0 60 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10H15L18 4L24 16L30 0L36 20L42 7L45 10H60' stroke='%237B2D3B' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .form-shadow {
+            box-shadow: 0 8px 24px rgba(22, 35, 46, 0.06);
+        }
+        .custom-radio:checked + label {
+            background-color: #1F4E5F;
+            color: white;
+            border-color: #1F4E5F;
+        }
+        /* Greek specific adjustments */
+        :lang(el) {
+            word-break: keep-all;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-surface-container-lowest shadow-sm h-[72px] border-b border-outline-variant"><div class="max-w-[1120px] mx-auto px-margin_desktop h-full flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-bold text-[17px] text-on-surface leading-tight tracking-tight uppercase" style="font-family: 'Literata', serif;">ΒΟΥΜΒΟΥΡΑΚΗΣ</span>
+<span class="text-[11px] text-on-surface-variant font-medium tracking-wider" style="font-family: 'Source Sans 3', sans-serif;">ΚΑΡΔΙΟΛΟΓΟΣ · MD, PhD</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#" style="font-family: 'Source Sans 3', sans-serif;">Ο Ιατρός</a>
+<a class="text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#" style="font-family: 'Source Sans 3', sans-serif;">Υπηρεσίες</a>
+<a class="text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#" style="font-family: 'Source Sans 3', sans-serif;">Το Ιατρείο</a>
+<a class="text-[15px] text-primary font-bold border-b-2 border-primary py-2 px-3" href="#" style="font-family: 'Source Sans 3', sans-serif;">Επικοινωνία</a>
+</nav>
+<button class="bg-primary-container text-on-primary px-6 py-2.5 rounded-lg font-bold text-[14px] hover:brightness-110 active:scale-95 transition-all">
+                Κλείστε ραντεβού
+            </button>
+</div></header>
+<main class="pt-[72px]">
+<!-- Hero Section -->
+<section class="max-w-[1120px] mx-auto px-margin_desktop pt-16 pb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-4" style="font-family: 'Source Serif 4', serif;">Επικοινωνία &amp; ραντεβού</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Συμπληρώστε τη φόρμα και θα επικοινωνήσουμε μαζί σας εντός μίας εργάσιμης ημέρας. Για επείγοντα περιστατικά καλέστε απευθείας.
+            </p>
+</section>
+<!-- ECG Decoration -->
+<div class="max-w-[1120px] mx-auto px-margin_desktop mb-12">
+<div class="ecg-rule w-full"></div>
+</div>
+<!-- Content Grid -->
+<section class="max-w-[1120px] mx-auto px-margin_desktop pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: The Form -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest p-10 rounded-[4px] form-shadow border border-[#D6DDE1]/20">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="font-caption text-primary font-semibold">Ονοματεπώνυμο *</label>
+<input class="w-full h-[52px] border border-[#D6DDE1] rounded-[4px] px-4 focus:ring-1 focus:ring-primary focus:border-primary bg-transparent" placeholder="π.χ. Ιωάννης Παπαδόπουλος" required="" type="text">
+</div>
+<div class="space-y-1.5">
+<label class="font-caption text-primary font-semibold">Τηλέφωνο *</label>
+<input class="w-full h-[52px] border border-[#D6DDE1] rounded-[4px] px-4 focus:ring-1 focus:ring-primary focus:border-primary bg-transparent" placeholder="69x xxxx xxx" required="" type="tel">
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-caption text-primary font-semibold">Email (προαιρετικό)</label>
+<input class="w-full h-[52px] border border-[#D6DDE1] rounded-[4px] px-4 focus:ring-1 focus:ring-primary focus:border-primary bg-transparent" placeholder="email@example.com" type="email">
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="font-caption text-primary font-semibold">Εξέταση που σας ενδιαφέρει</label>
+<select class="w-full h-[52px] border border-[#D6DDE1] rounded-[4px] px-4 focus:ring-1 focus:ring-primary focus:border-primary bg-transparent appearance-none">
+<option>Κλινική Εξέταση</option>
+<option>Ηλεκτροκαρδιογράφημα</option>
+<option>Triplex Καρδιάς</option>
+<option>Holter Ρυθμού / Πίεσης</option>
+<option>Άλλο</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="font-caption text-primary font-semibold">Προτιμώμενη ημέρα</label>
+<select class="w-full h-[52px] border border-[#D6DDE1] rounded-[4px] px-4 focus:ring-1 focus:ring-primary focus:border-primary bg-transparent">
+<option>Δευτέρα</option>
+<option>Τρίτη</option>
+<option>Τετάρτη</option>
+<option>Πέμπτη</option>
+<option>Παρασκευή</option>
+</select>
+</div>
+</div>
+<div class="space-y-3">
+<label class="font-caption text-primary font-semibold">Προτιμώμενη ώρα</label>
+<div class="flex gap-4">
+<div class="relative flex-1">
+<input checked="" class="hidden custom-radio" id="morning" name="time_pref" type="radio">
+<label class="flex items-center justify-center h-[52px] border border-[#D6DDE1] rounded-[4px] cursor-pointer transition-all font-body-md text-on-surface-variant hover:bg-surface-variant/30" for="morning">
+                                        Πρωί (09:00–13:00)
+                                    </label>
+</div>
+<div class="relative flex-1">
+<input class="hidden custom-radio" id="afternoon" name="time_pref" type="radio">
+<label class="flex items-center justify-center h-[52px] border border-[#D6DDE1] rounded-[4px] cursor-pointer transition-all font-body-md text-on-surface-variant hover:bg-surface-variant/30" for="afternoon">
+                                        Απόγευμα (16:30–21:30)
+                                    </label>
+</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-caption text-primary font-semibold">Σχόλιο</label>
+<textarea class="w-full border border-[#D6DDE1] rounded-[4px] px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary bg-transparent" placeholder="Περιγράψτε συνοπτικά το αίτημά σας..." rows="3"></textarea>
+<p class="text-[12px] text-on-surface-variant/70 italic">Μην συμπληρώνετε ιατρικά δεδομένα ή συμπτώματα σε αυτή τη φόρμα.</p>
+</div>
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 rounded-[2px] text-primary focus:ring-primary border-[#D6DDE1]" id="consent" type="checkbox">
+<label class="text-caption leading-relaxed" for="consent">
+                                Συμφωνώ με την επεξεργασία των στοιχείων μου για την επικοινωνία σχετικά με το ραντεβού μου, σύμφωνα με την <a class="text-secondary font-semibold underline underline-offset-2" href="#">Πολιτική Απορρήτου</a>.
+                            </label>
+</div>
+<button class="w-full h-14 bg-primary-container text-white font-bold rounded-lg hover:opacity-90 transition-all shadow-md active:scale-[0.98]" type="submit">
+                            Αποστολή αιτήματος
+                        </button>
+</form>
+</div>
+</div>
+<!-- Right Column: Stacked Cards -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Card 1: Τηλέφωνα -->
+<div class="bg-surface-container-lowest p-8 rounded-[4px] border border-[#D6DDE1]/30 shadow-sm transition-transform hover:translate-y-[-2px]">
+<div class="flex items-center gap-3 mb-4 text-primary">
+<span class="material-symbols-outlined">call</span>
+<h2 class="font-headline-sm text-headline-sm">Τηλέφωνα</h2>
+</div>
+<div class="space-y-3">
+<a class="block text-[21px] font-bold text-primary hover:text-secondary transition-colors" href="tel:2105770050">210 577 0050</a>
+<a class="block text-[21px] font-bold text-primary hover:text-secondary transition-colors" href="tel:6941234567">694 123 4567</a>
+</div>
+</div>
+<!-- Card 2: Ωράριο -->
+<div class="bg-surface-container-lowest p-8 rounded-[4px] border border-[#D6DDE1]/30 shadow-sm transition-transform hover:translate-y-[-2px]">
+<div class="flex items-center gap-3 mb-6 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+<h2 class="font-headline-sm text-headline-sm">Ωράριο Λειτουργίας</h2>
+</div>
+<div class="space-y-2 border-t border-outline-variant/10 pt-4">
+<div class="flex justify-between items-center py-1">
+<span class="font-bold">Δευτέρα – Παρασκευή</span>
+<span class="text-right">09:00 – 13:00</span>
+</div>
+<div class="flex justify-between items-center py-1 bg-surface-variant/10 px-2 rounded">
+<span class="font-bold">Απογεύματα</span>
+<span class="text-right italic">κατόπιν ραντεβού</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span></span>
+<span class="text-right">16:30 – 21:30</span>
+</div>
+<div class="flex justify-between items-center py-1 opacity-50">
+<span class="font-bold">Σάββατο – Κυριακή</span>
+<span class="text-right">Κλειστά</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Πρόσβαση -->
+<div class="bg-surface-container-lowest rounded-[4px] border border-[#D6DDE1]/30 shadow-sm overflow-hidden transition-transform hover:translate-y-[-2px]">
+<div class="w-full h-[240px] bg-cover bg-center bg-surface-variant/20 flex items-center justify-center relative" data-alt="A clean, minimalist high-contrast digital map interface showing the Peristeri area of Athens, Greece. The map uses a sophisticated slate-grey and off-white color palette with a prominent dark teal marker at Agiou Eleftheriou 16. The aesthetic is professional and clinical, reflecting an architectural and geographic precision consistent with a medical cardiology center's corporate identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3iP-POT1UEL-cwKm7K0Cvbf0fzlAdNtkGQ2KFcYGbOCuCDbK6KZdPfyhdiz800KZMzOw7Wp2aUd7vutOedYkFwq4x67Z9oP0EZnCq6KPl3oHpwHn4yl_LeojudwFttf0GGhESru8JbF0QWO3mOHZQQU0FACnOJ8DsD1m-CLcRNEHAViCYnF6mfx_-VW8QOp6F4WDmqfSDMHqW9yHxVwOJdNYnWCJIKAQrAfBhjxRSHW1DHrhu_x97')">
+<div class="absolute inset-0 bg-primary/5"></div>
+<!-- UI Elements over map -->
+<div class="relative z-10 p-4">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="p-8 space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<div>
+<p class="font-bold text-primary">Αγίου Ελευθερίου 16 &amp; Ράλλη, Νέα Ζωή</p>
+<p class="text-caption text-on-surface-variant">πλησίον πρώην ΙΚΑ Νέας Ζωής, Περιστέρι</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<a class="flex items-center gap-2 text-secondary font-semibold hover:underline" href="#">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+                                Άνοιγμα σε Google Maps
+                            </a>
+<a class="flex items-center gap-2 text-primary/70 text-caption hover:text-primary" href="#">
+<span class="material-symbols-outlined text-sm">directions_bus</span>
+                                Οδηγίες με τα ΜΜΜ
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-primary dark:bg-primary-container border-t border-secondary dark:border-secondary-fixed-dim">
+<div class="max-w-[1120px] mx-auto px-margin_desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-1">
+<span class="font-headline-sm text-headline-sm text-on-primary">ΚΑΡΔΙΟΛΟΓΙΚΟ ΑΘΗΝΩΝ</span>
+<p class="mt-4 font-caption text-caption text-on-primary/70">
+                    Εξειδικευμένη καρδιολογική φροντίδα στο κέντρο της Αθήνας.
+                </p>
+</div>
+<div>
+<h4 class="font-bold text-on-primary mb-4">Επικοινωνία</h4>
+<p class="font-caption text-on-primary/80">Τηλ: 210 577 0050</p>
+<p class="font-caption text-on-primary/80">Κιν: 694 123 4567</p>
+</div>
+<div>
+<h4 class="font-bold text-on-primary mb-4">Σύνδεσμοι</h4>
+<ul class="space-y-2">
+<li class=""><a class="font-caption text-on-primary/80 hover:text-on-primary transition-colors" href="#">Πολιτική Απορρήτου</a></li>
+<li class=""><a class="font-caption text-on-primary/80 hover:text-on-primary transition-colors" href="#">Όροι Χρήσης</a></li>
+<li class=""><a class="font-caption text-on-primary/80 hover:text-on-primary transition-colors" href="#">Επείγοντα</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-primary mb-4">Τοποθεσία</h4>
+<p class="font-caption text-on-primary/80">Αγίου Ελευθερίου 16 &amp; Ράλλη</p>
+<p class="font-caption text-on-primary/80">Νέα Ζωή, Περιστέρι</p>
+</div>
+</div>
+<div class="max-w-[1120px] mx-auto px-margin_desktop mt-12 pt-8 border-t border-on-primary/10">
+<p class="font-caption text-caption text-on-primary/60 text-center md:text-left">
+                © 2024 Καρδιολογικό Αθηνών. Όλα τα δικαιώματα διατηρούνται.
+            </p>
+</div>
+</footer>
+<!-- Mobile Action Bar -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-primary-container h-16 flex border-t border-secondary-fixed-dim/20 z-50">
+<a class="flex-1 flex items-center justify-center text-white border-r border-white/10 gap-2" href="tel:2105770050">
+<span class="material-symbols-outlined text-lg">call</span>
+<span class="font-bold text-sm">ΚΛΗΣΗ</span>
+</a>
+<a class="flex-1 flex items-center justify-center text-white gap-2" href="#">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<span class="font-bold text-sm">ΟΔΗΓΙΕΣ</span>
+</a>
+</div>
+<script>
+        // Micro-interactions for form
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.parentElement.querySelector('label')?.classList.add('text-secondary');
+            });
+            element.addEventListener('blur', () => {
+                element.parentElement.querySelector('label')?.classList.remove('text-secondary');
+            });
+        });
+
+        // Simple smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

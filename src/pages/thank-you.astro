@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Ευχαριστούμε"
+  description="Το αίτημα ραντεβού καταχωρήθηκε. Θα επικοινωνήσουμε τηλεφωνικά για επιβεβαίωση."
+>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <h1 class="font-display text-h1 text-ink m-0">Ευχαριστούμε</h1>
+    <p class="mt-4 max-w-[68ch] font-body text-lead text-muted">
+      Αν μόλις στείλατε αίτημα, θα σας καλέσουμε για επιβεβαίωση.
+      <strong class="text-ink">Δεν πρόκειται για οριστική κράτηση</strong> — κανένας αριθμός
+      επιβεβαίωσης και καμία εγγύηση διαθεσιμότητας μέχρι την τηλεφωνική επικοινωνία.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center rounded bg-action px-6 py-3 font-body text-small font-semibold text-surface no-underline hover:bg-action-hover"
+      >
+        Αρχική
+      </a>
+      <a
+        href="/epikoinonia"
+        class="inline-flex min-h-11 items-center font-body text-small font-semibold text-action no-underline hover:text-action-hover"
+      >
+        Στοιχεία επικοινωνίας →
+      </a>
+    </div>
+  </div>
+</Page>

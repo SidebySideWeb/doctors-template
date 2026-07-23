@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import mapPlaceholder from '../assets/map-placeholder.png';
+import { fullAddress, mapsSearchUrl, practice } from '../config/practice';
+
+interface Props {
+  class?: string;
+  heightClass?: string;
+}
+
+const { class: className = '', heightClass = 'h-[280px] md:h-[400px]' } = Astro.props;
+const mapsUrl = mapsSearchUrl();
+---
+
+<div
+  class:list={['relative overflow-hidden rounded border border-line bg-page', heightClass, className]}
+  data-map-consent
+>
+  <div class="absolute inset-0" data-map-placeholder>
+    <Image
+      src={mapPlaceholder}
+      alt={`Χάρτης · ${fullAddress()}`}
+      widths={[640, 960, 1280]}
+      sizes="(max-width: 1120px) 100vw, 700px"
+      class="size-full object-cover"
+      loading="lazy"
+    />
+    <div
+      class="absolute inset-x-0 bottom-0 flex flex-col items-stretch gap-3 bg-surface/95 p-4 backdrop-blur-sm sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-6 sm:rounded sm:border sm:border-line sm:p-5 sm:shadow-ambient"
+    >
+      <div>
+        <p class="m-0 font-body text-base font-semibold text-ink">{fullAddress()}</p>
+        {
+          practice.contact.address.landmark && (
+            <p class="m-0 mt-1 font-body text-caption italic text-muted">
+              {practice.contact.address.landmark}
+            </p>
+          )
+        }
+      </div>
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+        <button
+          type="button"
+          class="inline-flex min-h-11 items-center justify-center rounded bg-action px-5 py-2.5 font-body text-small font-semibold text-surface hover:bg-action-hover"
+          data-map-load
+        >
+          Φόρτωση χάρτη
+        </button>
+        <a
+          href={mapsUrl}
+          class="inline-flex min-h-11 items-center justify-center font-body text-small font-semibold text-action no-underline hover:text-action-hover"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Άνοιγμα στο Google Maps →
+        </a>
+      </div>
+    </div>
+  </div>
+  <iframe
+    title={`Χάρτης · ${practice.practiceName}`}
+    class="hidden absolute inset-0 size-full border-0"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    data-map-frame
+    data-src={`https://maps.google.com/maps?q=${practice.contact.address.geo.lat},${practice.contact.address.geo.lng}&z=16&output=embed`}
+  ></iframe>
+</div>
+
+<script>
+  document.querySelectorAll('[data-map-consent]').forEach((root) => {
+    const button = root.querySelector('[data-map-load]');
+    const frame = root.querySelector('[data-map-frame]');
+    const placeholder = root.querySelector('[data-map-placeholder]');
+    if (!(button instanceof HTMLElement) || !(frame instanceof HTMLIFrameElement)) return;
+
+    button.addEventListener('click', () => {
+      const src = frame.dataset.src;
+      if (src) frame.src = src;
+      frame.classList.remove('hidden');
+      placeholder?.classList.add('hidden');
+    });
+  });
+</script>

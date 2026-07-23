@@ -1,0 +1,105 @@
+---
+import IconPhone from './icons/IconPhone.astro';
+import IconMobile from './icons/IconMobile.astro';
+import {
+  practice,
+  formatPhone,
+  telHref,
+  dayLabel,
+  hoursForDay,
+} from '../config/practice';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const today = new Date().getDay();
+const todaySlots = hoursForDay(today);
+const todayLabel = dayLabel(today);
+---
+
+<aside
+  class:list={[
+    'rounded border border-line bg-surface p-8 shadow-ambient space-y-8',
+    className,
+  ]}
+>
+  <div>
+    <span class="mb-4 block font-body text-[11px] font-semibold uppercase tracking-widest text-muted">
+      ΤΟΠΟΘΕΣΙΑ
+    </span>
+    <p class="m-0 font-body text-base font-semibold text-ink">
+      {practice.contact.address.street}<br />
+      {practice.contact.address.postalCode} {practice.contact.address.area}
+    </p>
+    {
+      practice.contact.address.landmark && (
+        <p class="mt-1 font-body text-caption italic text-muted">
+          {practice.contact.address.landmark}
+        </p>
+      )
+    }
+  </div>
+
+  <div class="space-y-4">
+    <span class="block font-body text-[11px] font-semibold uppercase tracking-widest text-muted">
+      ΕΠΙΚΟΙΝΩΝΙΑ
+    </span>
+    {
+      practice.contact.phones.map((phone) => (
+        <div class="flex items-center gap-3">
+          {phone.primary ? (
+            <IconPhone class="size-5 shrink-0 text-action" />
+          ) : (
+            <IconMobile class="size-5 shrink-0 text-action" />
+          )}
+          <a
+            href={telHref(phone.number)}
+            class="font-display text-h3 text-ink no-underline hover:text-action transition-colors"
+          >
+            {formatPhone(phone.number)}
+          </a>
+        </div>
+      ))
+    }
+  </div>
+
+  <div>
+    <span class="mb-4 block font-body text-[11px] font-semibold uppercase tracking-widest text-muted">
+      ΩΡΑΡΙΟ ΣΗΜΕΡΑ
+    </span>
+    <div class="border-l-[3px] border-accent bg-page/50 py-2 pl-4">
+      <div class="flex items-baseline justify-between gap-3">
+        <span class="font-body text-base font-semibold text-ink">Σήμερα</span>
+        <span class="font-body text-caption text-muted">{todayLabel}</span>
+      </div>
+      {
+        todaySlots.length === 0 ? (
+          <p class="m-0 mt-1 font-body text-base font-semibold text-ink">Κλειστά</p>
+        ) : (
+          <ul class="m-0 mt-1 list-none space-y-0.5 p-0">
+            {todaySlots.map((slot) => (
+              <li class="font-body text-base font-semibold text-ink tabular-nums">
+                {slot.open} – {slot.close}
+                {slot.byAppointment && (
+                  <span class="ml-1 font-body text-caption font-normal text-muted">
+                    (ραντεβού)
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+
+  <a
+    href="/rantevou"
+    class="flex w-full min-h-11 items-center justify-center gap-2 rounded bg-action py-4 font-body text-base font-semibold text-surface no-underline hover:bg-action-hover transition-colors"
+  >
+    Κλείστε ραντεβού
+  </a>
+</aside>

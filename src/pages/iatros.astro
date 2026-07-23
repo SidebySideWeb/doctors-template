@@ -1,0 +1,121 @@
+---
+import Page from '../layouts/Page.astro';
+import EcgRule from '../components/EcgRule.astro';
+import Callout from '../components/Callout.astro';
+import DoctorPhoto from '../components/DoctorPhoto.astro';
+import Timeline from '../components/Timeline.astro';
+import { practice, fullAddress, formatPhone, telHref, primaryPhone } from '../config/practice';
+
+const phone = primaryPhone();
+
+const sections = [
+  { id: 'bio', label: 'Σύντομο βιογραφικό' },
+  { id: 'education', label: 'Εκπαίδευση' },
+  { id: 'career', label: 'Επαγγελματική πορεία' },
+  { id: 'scientific', label: 'Επιστημονικό έργο' },
+] as const;
+---
+
+<Page
+  title="Ο Ιατρός"
+  description={`${practice.doctor.fullName} — ${practice.doctor.credentials}. ${practice.doctor.hospitalRole}.`}
+>
+  <section class="bg-warm py-section-mobile md:py-section">
+    <div class="mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-gutter px-margin-mobile md:px-margin-desktop lg:grid-cols-12">
+      <div class="aspect-[4/5] max-w-sm overflow-hidden rounded border border-line shadow-ambient lg:col-span-4">
+        <DoctorPhoto sizes="(max-width: 1024px) 100vw, 320px" />
+      </div>
+      <div class="lg:col-span-8">
+        <h1 class="font-display text-h1 text-ink m-0">{practice.doctor.fullName}</h1>
+        <p class="mt-2 font-display text-h3 italic text-action m-0">{practice.doctor.credentials}</p>
+        <p class="mt-3 font-body text-base text-muted m-0">{practice.doctor.hospitalRole}</p>
+        <ul class="mt-6 flex list-none flex-col gap-2 p-0 sm:flex-row sm:flex-wrap sm:gap-0 sm:divide-x sm:divide-line">
+          {
+            practice.doctor.quickFacts.map((fact) => (
+              <li class="font-body text-caption text-ink sm:px-4 first:sm:pl-0">{fact}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-10 md:px-margin-desktop">
+    <EcgRule width={120} />
+  </div>
+
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile pb-section-mobile md:px-margin-desktop md:pb-section">
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <aside class="lg:col-span-3">
+        <nav class="sticky top-[100px] space-y-6" aria-label="Ενότητες βιογραφικού">
+          <ul class="m-0 list-none space-y-1 p-0">
+            {
+              sections.map((s, i) => (
+                <li>
+                  <a
+                    href={`#${s.id}`}
+                    class:list={[
+                      'block border-l-[3px] py-2 pl-3 font-body text-small no-underline',
+                      i === 0
+                        ? 'border-action font-semibold text-action'
+                        : 'border-transparent text-muted hover:text-action',
+                    ]}
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="rounded border border-line bg-page p-5">
+            <p class="m-0 mb-2 font-body text-[11px] font-semibold tracking-widest text-muted">
+              ΣΤΟΙΧΕΙΑ ΙΑΤΡΕΙΟΥ
+            </p>
+            <p class="m-0 font-body text-caption text-ink">{fullAddress()}</p>
+            <a
+              href={telHref(phone.number)}
+              class="mt-3 inline-block font-body text-base font-semibold text-action no-underline"
+            >
+              {formatPhone(phone.number)}
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-14">
+        <section id="bio" class="scroll-mt-28">
+          <h2 class="font-display text-h2 text-ink m-0 mb-4">Σύντομο βιογραφικό</h2>
+          <p class="font-body text-base text-ink leading-[1.65] max-w-[68ch] m-0">
+            {practice.doctor.bioLong}
+          </p>
+          <div class="mt-6">
+            <Callout variant="bordered" title="ΕΚΠΑΙΔΕΥΣΗ ΥΠΕΡΗΧΩΝ">
+              <p>{practice.doctor.trainingPullout}</p>
+            </Callout>
+          </div>
+        </section>
+
+        <section id="education" class="scroll-mt-28">
+          <h2 class="font-display text-h2 text-ink m-0 mb-6">Εκπαίδευση</h2>
+          <Timeline items={[...practice.doctor.education]} ringClass="ring-page" />
+        </section>
+
+        <section id="career" class="scroll-mt-28">
+          <h2 class="font-display text-h2 text-ink m-0 mb-6">Επαγγελματική πορεία</h2>
+          <Timeline items={[...practice.doctor.career]} ringClass="ring-page" />
+        </section>
+
+        <section id="scientific" class="scroll-mt-28">
+          <h2 class="font-display text-h2 text-ink m-0 mb-4">Επιστημονικό έργο</h2>
+          <ul class="m-0 list-disc space-y-2 pl-5 marker:text-accent max-w-[68ch]">
+            {
+              practice.doctor.scientific.map((item) => (
+                <li class="font-body text-base text-ink">{item}</li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</Page>

@@ -1,0 +1,493 @@
+<!DOCTYPE html><html class="light" lang="el" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Αστρινός Ι. Βουμβουράκης | Καρδιολογικό Ιατρείο</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;600;700&amp;family=Public+Sans:wght@300;400;600;700&amp;family=Alegreya:ital,wght@0,400..900;1,400..900&amp;family=Commissioner:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#494640",
+                    "secondary-container": "#fe95a3",
+                    "on-primary": "#ffffff",
+                    "on-background": "#101d28",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#e7f2ff",
+                    "background": "#f7f9ff",
+                    "inverse-surface": "#25323d",
+                    "on-secondary-container": "#782b39",
+                    "outline": "#71787c",
+                    "on-surface-variant": "#41484b",
+                    "on-primary-fixed-variant": "#1d4c5d",
+                    "tertiary-container": "#4b4842",
+                    "tertiary-fixed-dim": "#cbc6bd",
+                    "inverse-primary": "#a0cde1",
+                    "surface-container-low": "#ecf4ff",
+                    "surface": "#f7f9ff",
+                    "outline-variant": "#c1c7cc",
+                    "surface-variant": "#d6e4f3",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#92bed2",
+                    "secondary-fixed": "#ffd9dc",
+                    "on-secondary-fixed-variant": "#7a2c3a",
+                    "surface-bright": "#f7f9ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#001f29",
+                    "tertiary-fixed": "#e8e2d9",
+                    "secondary": "#984351",
+                    "tertiary": "#34322c",
+                    "surface-dim": "#cedceb",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#003747",
+                    "on-tertiary-container": "#bcb7ae",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e2efff",
+                    "primary-fixed": "#bce9fe",
+                    "on-surface": "#101d28",
+                    "surface-container-high": "#dceaf9",
+                    "primary-fixed-dim": "#a0cde1",
+                    "primary-container": "#1f4e5f",
+                    "on-secondary-fixed": "#400011",
+                    "on-tertiary-fixed": "#1d1b16",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#376476",
+                    "surface-container-highest": "#d6e4f3",
+                    "secondary-fixed-dim": "#ffb2ba",
+                    "brand-sand": "#E9E3DA"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin_desktop": "40px",
+                    "columns": "12",
+                    "gutter": "24px",
+                    "max_width": "1120px",
+                    "sidebar_width": "320px",
+                    "margin_mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["\"Source Serif 4\""],
+                    "headline-md": ["\"Source Serif 4\""],
+                    "eyebrow": ["Public Sans"],
+                    "caption": ["Public Sans"],
+                    "body-md": ["Public Sans"],
+                    "body-lg": ["Public Sans"],
+                    "headline-lg-mobile": ["\"Source Serif 4\""],
+                    "headline-lg": ["\"Source Serif 4\""],
+                    "alegreya": ["Alegreya"],
+                    "commissioner": ["Commissioner"]
+            },
+            "fontSize": {
+                    "headline-sm": ["21px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-md": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "eyebrow": ["12px", {"lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                    "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["17px", {"lineHeight": "1.65", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["44px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9ff;
+            color: #101d28;
+            -webkit-font-smoothing: antialiased;
+        }
+        .ecg-rule {
+            position: relative;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .ecg-line {
+            height: 1px;
+            background-color: #7B2D3B;
+            width: 100%;
+            position: relative;
+        }
+        .ecg-complex {
+            position: absolute;
+            left: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            fill: none;
+            stroke: #7B2D3B;
+            stroke-width: 1.5;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sticky-toc-link.active {
+            font-weight: 700;
+            color: #003747;
+            border-left: 2px solid #003747;
+            padding-left: 14px;
+            margin-left: -16px;
+        }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-surface-container-lowest shadow-sm h-[72px] border-b border-outline/20"><div class="max-w-[1120px] mx-auto px-margin_mobile md:px-margin_desktop h-full flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-alegreya text-[17px] font-bold text-on-surface leading-tight tracking-tight uppercase">ΒΟΥΜΒΟΥΡΑΚΗΣ</span>
+<span class="font-commissioner text-[11px] text-[#5A6B75] font-medium tracking-widest uppercase">ΚΑΡΔΙΟΛΟΓΟΣ · MD, PhD</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-commissioner text-[15px] text-primary font-semibold border-b-2 border-primary py-2 px-3 active" href="#">Ο Ιατρός</a>
+<a class="font-commissioner text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#">Υπηρεσίες</a>
+<a class="font-commissioner text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#">Το Ιατρείο</a>
+<a class="font-commissioner text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#">Επικοινωνία</a>
+</nav>
+<button class="bg-[#1F4E5F] text-on-primary px-6 py-2.5 rounded-lg font-semibold text-[14px] hover:opacity-90 active:scale-95 transition-all">
+                Κλείστε ραντεβού
+            </button>
+</div></header>
+<main class="pt-[72px]">
+<!-- Header Band -->
+<section class="bg-brand-sand py-16 md:py-20">
+<div class="max-w-[1120px] mx-auto px-margin_mobile md:px-margin_desktop grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<!-- Doctor Photo -->
+<div class="md:col-span-3">
+<div class="aspect-[3/4] w-full bg-surface-container shadow-md overflow-hidden border border-outline/10">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution editorial portrait of a Greek male cardiologist in his late 40s. He is wearing a sharp, dark navy suit without a tie, conveying approachable authority. The lighting is soft and directional, typical of corporate medicine photography. The background is a clean, minimalist clinical setting with soft architectural shadows. The style is modern, professional, and prestigious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6YovL3bYuMuNNZiZbKL1VZ3Yshj--PWNXgCsKq8FnaQ7V5ZLZizhs8qkLilh4RtdRzKXFCHI7MlPoHOdnFD37rSNWpq3fOaYZg6AJ3dX_BQNaP5sH2SUcpgqMPX0FbR_LMlodjCl2GsRfFLzoNU_PShXI2Fljmgdqh1ooSoQnWfDbXTuPPpVwfLcDKlhcGr1M0SMkeQILqhXpeUZRPVfA_5aQj63700qYO40mSmwFHQBUMVcCC2Q1">
+</div>
+</div>
+<!-- Doctor Info -->
+<div class="md:col-span-9 space-y-4">
+<h1 class="text-headline-lg font-headline-lg text-primary tracking-tight">Αστρινός Ι. Βουμβουράκης</h1>
+<p class="font-alegreya text-[21px] text-primary italic">Καρδιολόγος, MD, PhD</p>
+<p class="font-commissioner text-[17px] text-[#5A6B75] leading-relaxed">Αναπληρωτής Διευθυντής, Β΄ Καρδιολογική Κλινική,<br>Νοσοκομείο ΕΡΡΙΚΟΣ ΝΤΥΝΑΝ</p>
+<div class="flex flex-wrap gap-x-6 gap-y-2 pt-4 items-center">
+<span class="text-body-md font-body-md text-on-surface-variant">Ιατρείο από το 2015</span>
+<div class="h-4 w-[1px] bg-outline/30 hidden md:block"></div>
+<span class="text-body-md font-body-md text-on-surface-variant">Ειδίκευση: ΑΤΤΙΚΟΝ</span>
+<div class="h-4 w-[1px] bg-outline/30 hidden md:block"></div>
+<span class="text-body-md font-body-md text-on-surface-variant">Διδακτορικό: ΕΚΠΑ, Άριστα</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ECG Rule -->
+<div class="max-w-[1120px] mx-auto px-margin_mobile md:px-margin_desktop">
+<div class="ecg-rule w-full">
+<div class="ecg-line"></div>
+<svg class="ecg-complex" height="40" viewBox="0 0 100 40" width="100">
+<path d="M0,20 L25,20 L30,15 L35,20 L40,20 L45,5 L50,35 L55,20 L65,20 L75,10 L80,20 L100,20"></path>
+</svg>
+</div>
+</div>
+<!-- Main Content Area -->
+<section class="py-12 md:py-20">
+<div class="max-w-[1120px] mx-auto px-margin_mobile md:px-margin_desktop grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Sidebar: TOC (Sticky) -->
+<aside class="md:col-span-3 hidden md:block">
+<div class="sticky top-[100px] space-y-6">
+<nav class="flex flex-col gap-4 border-l border-outline/20 pl-4">
+<a class="sticky-toc-link active text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#bio">Σύντομο βιογραφικό</a>
+<a class="sticky-toc-link text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#edu">Εκπαίδευση</a>
+<a class="sticky-toc-link text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#career">Επαγγελματική πορεία</a>
+<a class="sticky-toc-link text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#science">Επιστημονικό έργο</a>
+</nav>
+<!-- Mini Contact Card (Design Requirement Support) -->
+<div class="bg-surface-container p-6 rounded border border-outline/10">
+<h4 class="font-headline-sm text-primary mb-2">Στοιχεία Ιατρείου</h4>
+<p class="text-caption text-on-surface-variant mb-4">Αγ. Βασιλείου 44, Περιστέρι</p>
+<a class="flex items-center gap-2 text-primary font-bold" href="tel:+302105712345">
+<span class="material-symbols-outlined">call</span>
+                                210 5712345
+                            </a>
+</div>
+</div>
+</aside>
+<!-- Right Content -->
+<div class="md:col-span-8 md:col-start-5 space-y-24">
+<!-- Bio Section -->
+<section class="scroll-mt-32" id="bio">
+<h2 class="text-headline-md font-headline-md text-primary mb-8">Σύντομο βιογραφικό</h2>
+<div class="space-y-6 text-on-surface text-[18px] leading-[1.7] font-body-md">
+<p class="">Γεννήθηκε στο Ρέθυμνο της Κρήτης και ολοκλήρωσε τις βασικές σπουδές του στην Ιατρική Σχολή του Πανεπιστημίου Tor Vergata της Ρώμης. Η ακαδημαϊκή του πορεία διακρίθηκε από συνεχή προσήλωση στην κλινική αριστεία, οδηγώντας τον στην απόκτηση του πτυχίου του με εξαιρετικές επιδόσεις.</p>
+<p class="">Ειδικεύτηκε στην Καρδιολογία στην Β’ Πανεπιστημιακή Καρδιολογική Κλινική του Π.Γ.Ν. «ΑΤΤΙΚΟΝ», όπου εμβάθυνε σε όλο το φάσμα της σύγχρονης καρδιολογίας. Κατά τη διάρκεια της ειδίκευσής του και μετά από αυτήν, υπήρξε υπότροφος της Ελληνικής Καρδιολογικής Εταιρείας, εστιάζοντας σε προχωρημένες τεχνικές απεικόνισης και επεμβατικής καρδιολογίας.</p>
+<p class="">Από το 2015 διατηρεί το ιδιωτικό του ιατρείο στο Περιστέρι, ενώ παράλληλα διατελεί Αναπληρωτής Διευθυντής στη Β’ Καρδιολογική Κλινική του Νοσοκομείου ΕΡΡΙΚΟΣ ΝΤΥΝΑΝ. Η πολύπλευρη εμπειρία του συνδυάζει την εξατομικευμένη προσέγγιση του ιδιώτη ιατρού με την υψηλή εξειδίκευση ενός τριτοβάθμιου νοσοκομειακού κέντρου.</p>
+</div>
+</section>
+<!-- Education Section -->
+<section class="scroll-mt-32" id="edu">
+<h2 class="text-headline-md font-headline-md text-primary mb-8">Εκπαίδευση</h2>
+<div class="space-y-0">
+<!-- Entry -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">1996</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Εισαγωγή στην Ιατρική Σχολή του Πανεπιστημίου Tor Vergata, Ρώμη, Ιταλία.</p>
+</div>
+</div>
+<!-- Entry -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2004</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Λήψη Πτυχίου Ιατρικής με βαθμό «Λίαν Καλώς».</p>
+</div>
+</div>
+<!-- Entry -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2015</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Τίτλος Ιατρικής Ειδικότητας στην Καρδιολογία (Π.Γ.Ν. ΑΤΤΙΚΟΝ).</p>
+</div>
+</div>
+<!-- Entry -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2016</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Υποτροφία Εσωτερικού Ελληνικής Καρδιολογικής Εταιρείας.</p>
+</div>
+</div>
+<!-- Entry -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2018</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Διδακτορική Διατριβή (PhD), Ιατρική Σχολή ΕΚΠΑ, Βαθμός «Άριστα».</p>
+</div>
+</div>
+</div>
+<!-- Pull-out Card -->
+<div class="mt-12 bg-brand-sand p-10 rounded shadow-sm">
+<span class="font-eyebrow text-primary mb-6 block tracking-widest uppercase">ΕΚΠΑΙΔΕΥΣΗ ΣΤΟ ΑΤΤΙΚΟΝ</span>
+<ul class="space-y-4">
+<li class="font-alegreya text-[19px] text-primary pb-4 border-b border-outline/20">Επείγουσα και κλινική καρδιολογία</li>
+<li class="font-alegreya text-[19px] text-primary pb-4 border-b border-outline/20">Υπερηχοκαρδιογραφία (νεότερες τεχνικές)</li>
+<li class="font-alegreya text-[19px] text-primary pb-4 border-b border-outline/20">Αιμοδυναμικό – ηλεκτροφυσιολογικό εργαστήριο</li>
+<li class="font-alegreya text-[19px] text-primary">Ερευνητικά πρωτόκολλα και κλινικές μελέτες</li>
+</ul>
+</div>
+</section>
+<!-- Career Section -->
+<section class="scroll-mt-32" id="career">
+<h2 class="text-headline-md font-headline-md text-primary mb-8">Επαγγελματική πορεία</h2>
+<div class="space-y-0">
+<!-- Entry 1 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2005-2006</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Στρατιωτική Θητεία ως Ιατρός Μονάδας.</p>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2006-2008</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Υπηρεσία Υπαίθρου (Αγροτικό), Κ.Υ. Σπηλίου Ρεθύμνου.</p>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2008-2011</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Ειδικευόμενος Παθολογίας, Γ.Ν. Ρεθύμνου.</p>
+</div>
+</div>
+<!-- Entry 4 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2011-2015</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Ειδικευόμενος Καρδιολογίας, Π.Γ.Ν. ΑΤΤΙΚΟΝ.</p>
+</div>
+</div>
+<!-- Entry 5 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2015-Σήμερα</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Ιδιωτικό Καρδιολογικό Ιατρείο, Περιστέρι.</p>
+</div>
+</div>
+<!-- Entry 6 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2015-2017</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Επιστημονικός Συνεργάτης, Νοσοκομείο ΕΡΡΙΚΟΣ ΝΤΥΝΑΝ.</p>
+</div>
+</div>
+<!-- Entry 7 -->
+<div class="grid grid-cols-12 gap-gutter py-6 border-b border-outline/20">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2017-2021</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Επιμελητής Καρδιολόγος, Νοσοκομείο ΕΡΡΙΚΟΣ ΝΤΥΝΑΝ.</p>
+</div>
+</div>
+<!-- Entry 8 -->
+<div class="grid grid-cols-12 gap-gutter py-6">
+<div class="col-span-12 md:col-span-3">
+<span class="font-alegreya text-[21px] text-secondary font-bold">2021-Σήμερα</span>
+</div>
+<div class="col-span-12 md:col-span-9">
+<p class="text-body-lg font-body-lg text-on-surface">Αναπληρωτής Διευθυντής, Β΄ Καρδιολογική Κλινική, ΕΡΡΙΚΟΣ ΝΤΥΝΑΝ.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Scientific Work Section -->
+<section class="scroll-mt-32" id="science">
+<h2 class="text-headline-md font-headline-md text-primary mb-8">Επιστημονικό έργο</h2>
+<div class="bg-surface-container-lowest border border-outline/10 p-8 rounded-lg shadow-sm">
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 leading-relaxed">Το ερευνητικό του έργο εστιάζει στην καρδιακή ανεπάρκεια, τις βαλβιδοπάθειες και την απεικόνιση της καρδιάς. Έχει συμμετάσχει ως ερευνητής σε πολυάριθμες διεθνείς κλινικές μελέτες.</p>
+<h4 class="font-eyebrow text-primary tracking-widest mb-6 uppercase">ΔΗΜΟΣΙΕΥΣΕΙΣ</h4>
+<ul class="space-y-6 mb-8">
+<li class="space-y-1">
+<p class="text-[15px] font-medium text-on-surface">"Long-term outcomes after percutaneous mitral valve repair in elderly patients."</p>
+<p class="text-[14px] text-[#5A6B75] italic">Journal of the American College of Cardiology (JACC), 2020</p>
+</li>
+<li class="space-y-1">
+<p class="text-[15px] font-medium text-on-surface">"Impact of obesity on ventricular remodeling in heart failure with preserved ejection fraction."</p>
+<p class="text-[14px] text-[#5A6B75] italic">European Heart Journal, 2019</p>
+</li>
+<li class="space-y-1">
+<p class="text-[15px] font-medium text-on-surface">"New echocardiographic indices for early detection of cardiotoxicity."</p>
+<p class="text-[14px] text-[#5A6B75] italic">ESC Congress Reports, 2018</p>
+</li>
+<li class="space-y-1">
+<p class="text-[15px] font-medium text-on-surface">"Atrial fibrillation management in patients with chronic kidney disease."</p>
+<p class="text-[14px] text-[#5A6B75] italic">Hellenic Journal of Cardiology, 2017</p>
+</li>
+</ul>
+<div class="flex flex-col sm:flex-row gap-6 pt-6 border-t border-outline/10">
+<button class="flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
+<span class="">Δείτε όλες τις δημοσιεύσεις</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<a class="flex items-center gap-2 text-[#5A6B75] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+<span class="text-caption font-medium">Προφίλ στο PubMed</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Closing CTA -->
+<section class="py-16 border-t border-outline/10">
+<h2 class="text-headline-md font-headline-md text-primary mb-8 text-center md:text-left">Κλείστε ραντεβού στο ιατρείο</h2>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-on-primary px-10 py-4 rounded font-bold hover:opacity-90 transition-all text-center">
+                                Κλήση στο 210 5712345
+                            </button>
+<button class="flex items-center justify-center gap-3 px-10 py-4 font-bold text-primary group border border-transparent hover:border-primary/20 rounded transition-all">
+<span class="">Αίτημα Ραντεβού Online</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary w-full relative py-12 border-t-2 border-secondary">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-[1120px] mx-auto px-margin_mobile md:px-margin_desktop">
+<div class="md:col-span-4 space-y-4">
+<span class="text-headline-sm font-headline-sm text-on-primary block">ΒΟΥΜΒΟΥΡΑΚΗΣ</span>
+<p class="text-caption font-caption text-on-primary/80">Σύγχρονη Καρδιολογία με επίκεντρο τον άνθρωπο και την επιστημονική τεκμηρίωση.</p>
+</div>
+<div class="md:col-span-4 md:col-start-6 space-y-4">
+<h5 class="text-on-primary font-bold">Πλοήγηση</h5>
+<nav class="flex flex-col gap-2">
+<a class="text-on-primary/80 hover:text-secondary-container text-body-md transition-colors" href="#">Ο Ιατρός</a>
+<a class="text-on-primary/80 hover:text-secondary-container text-body-md transition-colors" href="#">Υπηρεσίες</a>
+<a class="text-on-primary/80 hover:text-secondary-container text-body-md transition-colors" href="#">Το Ιατρείο</a>
+<a class="text-on-primary/80 hover:text-secondary-container text-body-md transition-colors" href="#">Επικοινωνία</a>
+</nav>
+</div>
+<div class="md:col-span-12 pt-12 mt-12 border-t border-on-primary/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-caption font-caption text-on-primary/60">© 2024 Καρδιολογικό Ιατρείο Βουμβουράκης. Με επιφύλαξη παντός δικαιώματος.</p>
+<div class="flex gap-6">
+<a class="text-caption text-on-primary/60 hover:text-on-primary" href="#">Πολιτική Απορρήτου</a>
+<a class="text-caption text-on-primary/60 hover:text-on-primary" href="#">Όροι Χρήσης</a>
+<a class="text-caption text-on-primary/60 hover:text-on-primary" href="#">GDPR</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Mobile Action Bar -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-primary-container text-on-primary py-4 px-margin_mobile flex justify-between items-center z-[60] shadow-[0_-4px_10px_rgba(0,0,0,0.1)]">
+<button class="flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined">call</span>
+            210 5712345
+        </button>
+<button class="flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined">location_on</span>
+            Περιστέρι
+        </button>
+</div>
+<script>
+        // Simple scroll spy for TOC
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sticky-toc-link');
+            
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Hover effect for ECG Rule
+        const ecgRule = document.querySelector('.ecg-rule');
+        const ecgComplex = document.querySelector('.ecg-complex');
+        ecgRule.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 80;
+            ecgComplex.style.left = `${x}%`;
+            ecgComplex.style.transition = "left 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+        });
+    </script>
+
+
+
+
+</body></html>

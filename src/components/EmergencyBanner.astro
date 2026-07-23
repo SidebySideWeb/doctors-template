@@ -1,0 +1,27 @@
+---
+import { practice } from '../config/practice';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const numbers = practice.emergency.numbers.join(' ή ');
+---
+
+<aside
+  class:list={[
+    'rounded border border-line border-l-[3px] border-l-accent bg-surface p-5',
+    className,
+  ]}
+  role="note"
+>
+  <p class="m-0 mb-1 font-body text-eyebrow font-semibold tracking-[0.12em] text-accent">
+    ΕΠΕΙΓΟΥΣΑ ΕΝΗΜΕΡΩΣΗ
+  </p>
+  <p class="m-0 font-body text-base text-ink">
+    {practice.emergency.text}
+    {' '}
+    Καλέστε αμέσως το <strong>{numbers}</strong>.
+  </p>
+</aside>

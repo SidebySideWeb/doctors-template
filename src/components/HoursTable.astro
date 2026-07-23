@@ -1,0 +1,54 @@
+---
+import {
+  dayLabel,
+  hoursForDay,
+  formatHoursSlots,
+} from '../config/practice';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const today = new Date().getDay();
+/** Weekdays Mon–Fri for the public hours table */
+const weekdays = [1, 2, 3, 4, 5] as const;
+---
+
+<div class:list={['overflow-hidden rounded border border-line bg-surface', className]}>
+  <table class="w-full text-left border-collapse">
+    <caption class="sr-only">Ωράριο ιατρείου</caption>
+    <tbody>
+      {
+        weekdays.map((day) => {
+          const slots = hoursForDay(day);
+          const isToday = day === today;
+          return (
+            <tr
+              class:list={[
+                'border-b border-line last:border-b-0',
+                isToday && 'bg-page',
+              ]}
+            >
+              <td class="px-6 py-4 font-body text-base font-semibold text-ink">
+                {dayLabel(day)}
+                {isToday && (
+                  <span class="ml-3 inline-block rounded bg-accent px-2 py-0.5 font-body text-[10px] font-bold tracking-wide text-surface">
+                    ΣΗΜΕΡΑ
+                  </span>
+                )}
+              </td>
+              <td class="px-6 py-4 text-right font-body text-base text-ink">
+                {formatHoursSlots(slots)}
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+<p class="mt-4 font-body text-caption italic text-muted">
+  * Η επίσκεψη στο ιατρείο γίνεται αποκλειστικά κατόπιν ραντεβού.
+</p>

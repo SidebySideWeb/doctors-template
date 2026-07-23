@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="el" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Public+Sans:wght@300;400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#984351",
+                        "on-background": "#101d28",
+                        "primary": "#003747",
+                        "inverse-surface": "#25323d",
+                        "on-surface": "#101d28",
+                        "inverse-on-surface": "#e7f2ff",
+                        "surface-bright": "#f7f9ff",
+                        "surface-tint": "#376476",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb2ba",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e8e2d9",
+                        "on-secondary-fixed-variant": "#7a2c3a",
+                        "surface-container-low": "#ecf4ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a0cde1",
+                        "surface": "#f7f9ff",
+                        "tertiary-fixed-dim": "#cbc6bd",
+                        "surface-dim": "#cedceb",
+                        "on-secondary-container": "#782b39",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c1c7cc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001f29",
+                        "primary-fixed-dim": "#a0cde1",
+                        "surface-variant": "#d6e4f3",
+                        "tertiary": "#34322c",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#41484b",
+                        "on-primary-container": "#92bed2",
+                        "on-tertiary-container": "#bcb7ae",
+                        "surface-container": "#e2efff",
+                        "on-secondary-fixed": "#400011",
+                        "tertiary-container": "#4b4842",
+                        "primary-container": "#1f4e5f",
+                        "on-tertiary-fixed": "#1d1b16",
+                        "background": "#f7f9ff",
+                        "on-primary-fixed-variant": "#1d4c5d",
+                        "outline": "#71787c",
+                        "surface-container-high": "#dceaf9",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fe95a3",
+                        "surface-container-highest": "#d6e4f3",
+                        "secondary-fixed": "#ffd9dc",
+                        "on-tertiary-fixed-variant": "#494640",
+                        "primary-fixed": "#bce9fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin_desktop": "40px",
+                        "columns": "12",
+                        "sidebar_width": "320px",
+                        "gutter": "24px",
+                        "max_width": "1120px",
+                        "margin_mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["\"Source Serif 4\""],
+                        "body-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "caption": ["Public Sans"],
+                        "headline-sm": ["\"Source Serif 4\""],
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "eyebrow": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["19px", {"lineHeight": "1.75", "fontWeight": "400"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["44px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-sm": ["21px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "eyebrow": ["12px", {"lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="font-body-md text-on-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full h-[72px] z-50 bg-surface-container-lowest shadow-sm border-b border-outline-variant/20"><div class="max-w-[1120px] mx-auto px-margin_desktop h-full flex justify-between items-center"><div class="flex flex-col"><span class="font-headline-sm text-[17px] font-bold text-primary leading-tight tracking-tight uppercase">ΒΟΥΜΒΟΥΡΑΚΗΣ</span><span class="font-eyebrow text-[11px] text-on-surface-variant font-medium tracking-wider">ΚΑΡΔΙΟΛΟΓΟΣ · MD, PhD</span></div><nav class="hidden md:flex gap-8 items-center"><a class="font-body-md text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#">Ο Ιατρός</a><a class="font-body-md text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#">Υπηρεσίες</a><a class="font-body-md text-[15px] text-primary font-bold border-b-2 border-secondary py-2 px-3" href="#">Το Ιατρείο</a><a class="font-body-md text-[15px] text-on-surface-variant hover:text-primary transition-colors px-3" href="#">Επικοινωνία</a></nav><button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold text-[14px] hover:opacity-90 transition-all">Κλείστε ραντεβού</button></div></nav>
+<main class="pt-[112px] pb-24">
+<div class="max-w-[1120px] mx-auto px-margin_desktop">
+<!-- Breadcrumbs -->
+<nav class="mb-8 flex items-center gap-2 text-caption font-caption text-outline">
+<a href="#" class="hover:text-primary">Αρχική</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a href="#" class="hover:text-primary">Άρθρα</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Οιδήματα κάτω άκρων</span>
+</nav>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Left Sticky TOC -->
+<aside class="hidden lg:block w-64 shrink-0">
+<div class="sticky top-[100px]">
+<p class="font-eyebrow text-eyebrow text-secondary mb-4 uppercase">Περιεχόμενα</p>
+<ul class="space-y-3 font-body-md text-body-md border-l border-outline-variant/30 pl-4">
+<li class=""><a href="#intro" class="text-primary font-bold">Εισαγωγή</a></li>
+<li class=""><a href="#causes" class="text-on-surface-variant hover:text-primary">Αιτίες Οιδημάτων</a></li>
+<li class=""><a href="#symptoms" class="text-on-surface-variant hover:text-primary">Συμπτώματα</a></li>
+<li class=""><a href="#warning" class="text-on-surface-variant hover:text-primary">Πότε να ανησυχήσετε</a></li>
+<li class=""><a href="#treatment" class="text-on-surface-variant hover:text-primary">Αντιμετώπιση</a></li>
+</ul>
+</div>
+</aside>
+<!-- Article Content -->
+<article class="flex-grow">
+<!-- Header -->
+<header class="mb-10">
+<h1 class="font-headline-lg text-[40px] leading-tight mb-4 text-on-surface" style="font-family: 'Source Serif 4', serif;">
+                            Οιδήματα κάτω άκρων: Αιτίες, Συμπτώματα και Καρδιολογική Προσέγγιση
+                        </h1>
+<div class="flex flex-wrap items-center gap-6 text-caption font-caption text-outline">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                14 Οκτωβρίου 2024
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                                8 λεπτά ανάγνωση
+                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">folder</span>
+                                Παθήσεις
+                            </div>
+</div>
+</header>
+<!-- Featured Image placeholder -->
+<div class="mb-12 rounded-lg overflow-hidden border border-outline-variant/20 shadow-sm">
+<img class="w-full h-[400px] object-cover" data-alt="A high-resolution, professional architectural photograph of a modern, clinical cardiology examination room in Athens. The lighting is soft and clinical, featuring cool white tones and minimalist grey surfaces. No people are visible. The aesthetic is clean, medical, and high-end, emphasizing trust and professional precision in a stoic Athenian medical facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVIkovkSQw7BLlDDo_UG3IGULF1_uxk23W3NJ6GHzGb4Ktk3pspWQ7Rf7FIzSRoQFhmcQNO2PEA9eGakG3VVcs7QK4N6vxeKEAHRyFdetGNVThkVWBAZtvZIOJ27hlXySj5YytS-_xqEP8mPhuQQjBhCcY3AEowWKOJuo2Qjrt0WF6m1oBsAMXVEeq47a1WEE7984zAvy2pkM--i4Uw5jdwqPaiGNX4xnspZ1zX84hO_yCFb6cxjf3">
+</div>
+<!-- Intro Summary -->
+<section class="bg-surface-container-low p-8 rounded-lg mb-10 border-l-4 border-primary" id="intro">
+<p class="font-eyebrow text-eyebrow text-primary mb-2">ΜΕ ΜΙΑ ΜΑΤΙΑ</p>
+<p class="font-body-lg text-body-lg text-on-surface italic">
+                            Το οίδημα στα πόδια δεν είναι πάθηση αλλά σύμπτωμα. Μπορεί να οφείλεται σε απλή κόπωση ή να αποτελεί την πρώτη ένδειξη καρδιακής ανεπάρκειας. Η έγκαιρη διάγνωση είναι κλειδί για την υγεία της καρδιάς.
+                        </p>
+</section>
+<!-- Body Content -->
+<div class="max-body-width font-body-lg text-body-lg text-on-surface-variant space-y-8">
+<p class="">
+                            Τα οιδήματα στα κάτω άκρα, κοινώς γνωστά ως «πρησμένα πόδια», αποτελούν ένα από τα συχνότερα παράπονα των ασθενών στην καρδιολογική κλινική. Πρόκειται για την κατακράτηση υγρών στους ιστούς, η οποία γίνεται εμφανής κυρίως στους αστραγάλους και τις κνήμες.
+                        </p>
+<blockquote class="border-l-[6px] border-secondary pl-8 my-10 py-2 font-headline-sm text-headline-sm italic text-primary">
+                            "Η εμφάνιση οιδήματος στα δύο πόδια ταυτόχρονα, ειδικά όταν συνοδεύεται από δύσπνοια, απαιτεί άμεσο καρδιολογικό έλεγχο."
+                        </blockquote>
+<h2 class="font-headline-md text-headline-md text-primary pt-4" id="causes">Ποιες είναι οι συχνότερες αιτίες;</h2>
+<p class="">
+                            Οι αιτίες μπορεί να είναι παθολογικές ή περιβαλλοντικές. Η παρατεταμένη ορθοστασία, η ζέστη και η υψηλή πρόσληψη αλατιού είναι κοινές αιτίες. Ωστόσο, από καρδιολογική σκοπιά, το οίδημα συχνά υποδηλώνει ότι η καρδιά δεν αντλεί το αίμα με την απαραίτητη αποτελεσματικότητα.
+                        </p>
+<ul class="list-disc pl-6 space-y-4">
+<li class=""><strong>Καρδιακή Ανεπάρκεια:</strong> Η συνηθέστερη καρδιολογική αιτία αμφοτερόπλευρου οιδήματος.</li>
+<li class=""><strong>Φλεβική Ανεπάρκεια:</strong> Προκαλείται από δυσλειτουργία των βαλβίδων των φλεβών.</li>
+<li class=""><strong>Νεφρική Δυσλειτουργία:</strong> Η αδυναμία αποβολής νατρίου οδηγεί σε κατακράτηση.</li>
+</ul>
+<div class="ecg-divider"></div>
+<!-- Warning Box -->
+<section class="bg-error-container/30 border border-error/20 p-8 rounded-lg my-12" id="warning">
+<div class="flex items-center gap-3 mb-4 text-error font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-headline-sm text-headline-sm">Πότε να απευθυνθείτε άμεσα σε ιατρό</h3>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0">emergency</span>
+                                    Όταν το οίδημα εμφανίζεται ξαφνικά στο ένα μόνο πόδι (κίνδυνος θρόμβωσης).
+                                </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0">emergency</span>
+                                    Συνοδεύεται από πόνο στο στήθος ή έντονη δύσπνοια.
+                                </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0">emergency</span>
+                                    Το δέρμα πάνω από το οίδημα είναι κόκκινο και θερμό.
+                                </li>
+</ul>
+</section>
+<p class="">
+                            Η διάγνωση ξεκινά με μια λεπτομερή κλινική εξέταση και λήψη ιστορικού. Το υπερηχογράφημα καρδιάς (Triplex) είναι απαραίτητο για να αποκλειστεί ή να επιβεβαιωθεί η καρδιακή συμμετοχή.
+                        </p>
+</div>
+<!-- Sources -->
+<footer class="mt-16 pt-8 border-t border-outline-variant/30 text-caption text-outline italic">
+<p class="">Πηγές: European Society of Cardiology (ESC) Guidelines 2023, Hellenic Cardiological Society Archives.</p>
+</footer>
+<!-- Closing CTA -->
+<div class="mt-16 bg-primary-container text-on-primary-container p-10 rounded-lg flex flex-col md:flex-row items-center justify-between gap-8">
+<div>
+<h4 class="font-headline-sm text-headline-sm mb-2 text-white">Χρειάζεστε κλινική εκτίμηση;</h4>
+<p class="font-body-md text-body-md text-surface-variant">Κλείστε ένα ραντεβού για πλήρη καρδιολογικό έλεγχο στο ιατρείο μας στην Αθήνα.</p>
+</div>
+<button class="bg-surface text-primary px-8 py-4 rounded-lg font-bold hover:bg-secondary hover:text-white transition-all whitespace-nowrap">
+                            Προγραμματισμός Ραντεβού
+                        </button>
+</div>
+</article>
+<!-- Right Sidebar / Author Card -->
+<aside class="w-full lg:w-sidebar_width shrink-0">
+<div class="sticky top-[100px] space-y-6">
+<!-- Author Card -->
+<div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<img class="w-14 h-14 rounded-full object-cover" data-alt="A professional portrait of a male cardiologist, Dr. Voumvourakis, in his 40s with a neat beard and salt-and-pepper hair. He is wearing a crisp white medical lab coat over a dark blue shirt and grey tie. He is standing in a clean, modern medical office with soft natural lighting from a window. His expression is professional, calm, and trustworthy, embodying Athenian Stoicism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARfQcy64Ux0ibnZkj5RCNjwDdTGGt3J9DSUEUmveoRUR629Qw5hm4XQgGt4pID-PDkQQHYvcAnOkCSRAcqsH1Sw6JqvwxHM9aaAAlCC53Ri17E8tA4JP0NN4pMZb5cSuHtNGsyzUNN7UZ8tAGSUlbAmM3rjuz9Me8hBqWQ9T9UmvRg0VYC2XyXQ_WS3rcXvUHregurW4T8KIlKid1Nph-NvpiyxlKLfp_nn3HPtvVWXTj20jWYez4r">
+<div>
+<p class="font-bold text-on-surface leading-tight">Δρ. Βουμβουράκης</p>
+<p class="text-caption text-outline">Ειδικός Καρδιολόγος</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                                Διευθυντής Καρδιολογικής Κλινικής, Ιατρικό Κέντρο Αθηνών. Εξειδίκευση στην επεμβατική καρδιολογία.
+                            </p>
+<a class="text-secondary font-bold flex items-center gap-1 hover:underline text-body-md" href="#">
+                                Βιογραφικό
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Sidebar Info Block -->
+<div class="bg-primary/5 p-6 border-l-2 border-primary">
+<h5 class="font-eyebrow text-eyebrow text-primary mb-4 uppercase">Στοιχεία Επικοινωνίας</h5>
+<div class="space-y-4 font-body-md text-body-md">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="">Λεωφ. Βασιλίσσης Σοφίας 102,<br>Αθήνα 115 28</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-bold">210 77 88 000</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="">Δευτ - Παρ: 09:00 - 21:00</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-primary text-on-primary border-t border-secondary">
+<div class="max-w-[1120px] mx-auto px-margin_desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-sm text-headline-sm text-on-primary mb-6">ΚΑΡΔΙΟΛΟΓΙΚΟ ΑΘΗΝΩΝ</div>
+<p class="font-caption text-caption text-on-primary/70">
+                    © 2024 Καρδιολογικό Αθηνών. Όλα τα δικαιώματα διατηρούνται.
+                </p>
+</div>
+<div class="flex flex-col gap-3">
+<p class="font-bold text-surface-variant mb-2">Υπηρεσίες</p>
+<a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">Triplex Καρδιάς</a>
+<a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">Holter Ρυθμού</a>
+<a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">Τεστ Κοπώσεως</a>
+</div>
+<div class="flex flex-col gap-3">
+<p class="font-bold text-surface-variant mb-2">Πληροφορίες</p>
+<a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">Πολιτική Απορρήτου</a>
+<a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">Όροι Χρήσης</a>
+<a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors text-secondary-fixed underline" href="#">Επείγοντα</a>
+</div>
+<div class="flex flex-col gap-3">
+<p class="font-bold text-surface-variant mb-2">Social</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">mail</span>
+</div>
+<p class="font-caption text-caption mt-4 text-on-primary/60">
+                    Πιστοποιημένο ιατρείο κατά ISO 9001:2015
+                </p>
+</div>
+</div>
+</footer>
+<!-- Mobile Action Bar -->
+<div class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-primary flex border-t border-secondary-fixed-dim z-50">
+<a class="flex-1 flex items-center justify-center gap-2 text-white font-bold border-r border-white/10" href="tel:+302107788000">
+<span class="material-symbols-outlined">call</span>
+            Κλήση
+        </a>
+<a class="flex-1 flex items-center justify-center gap-2 text-white font-bold" href="#">
+<span class="material-symbols-outlined">location_on</span>
+            Τοποθεσία
+        </a>
+</div>
+<script>
+        // Simple Intersection Observer for Table of Contents
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`nav ul li a[href="#${id}"]`);
+                
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('nav ul li a').forEach(link => {
+                        link.classList.remove('text-primary', 'font-bold');
+                        link.classList.add('text-on-surface-variant');
+                    });
+                    if(tocLink) {
+                        tocLink.classList.add('text-primary', 'font-bold');
+                        tocLink.classList.remove('text-on-surface-variant');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id], h2[id]').forEach((section) => {
+            observer.observe(section);
+        });
+    </script>
+
+</body></html>

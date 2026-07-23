@@ -1,0 +1,210 @@
+---
+import Page from '../../layouts/Page.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import Callout from '../../components/Callout.astro';
+import PracticalCard from '../../components/PracticalCard.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import {
+  ARTICLE_CATEGORIES,
+  practice,
+} from '../../config/practice';
+import { clinicImages, type ClinicImageKey } from '../../lib/clinic-images';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles
+    .filter((a) => !a.data.draft)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const h2s = headings.filter((h) => h.depth === 2);
+const showToc = h2s.length >= 3;
+
+const related = (await getCollection('articles'))
+  .filter((a) => !a.data.draft && a.id !== entry.id && a.data.category === d.category)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 3);
+
+const dateLabel = d.publishedAt.toLocaleDateString('el-GR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const hero =
+  d.heroImage && d.heroImage in clinicImages
+    ? clinicImages[d.heroImage as ClinicImageKey]
+    : null;
+---
+
+<Page title={d.title} description={d.excerpt}>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <nav class="mb-6 font-body text-caption text-muted" aria-label="Διαδρομή">
+      <a href="/" class="text-muted no-underline hover:text-action">Αρχική</a>
+      <span class="mx-2">/</span>
+      <a href="/arthra" class="text-muted no-underline hover:text-action">Άρθρα</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink">{d.title}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      {
+        showToc && (
+          <nav
+            class="hidden lg:col-span-2 lg:block"
+            aria-label="Περιεχόμενα"
+          >
+            <div class="sticky top-[100px]">
+              <p class="m-0 mb-3 font-body text-[11px] font-semibold tracking-widest text-muted">
+                ΠΕΡΙΕΧΟΜΕΝΑ
+              </p>
+              <ul class="m-0 list-none space-y-2 p-0">
+                {h2s.map((h) => (
+                  <li>
+                    <a
+                      href={`#${h.slug}`}
+                      class="font-body text-caption text-muted no-underline hover:text-action"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+        )
+      }
+
+      <article class:list={[showToc ? 'lg:col-span-6' : 'lg:col-span-8']}>
+        <header class="mb-8 space-y-4">
+          <h1 class="font-display text-h1 text-ink m-0">{d.title}</h1>
+          <AuthorCard />
+          <p class="m-0 font-body text-caption text-muted">
+            <span class="font-semibold text-accent">{ARTICLE_CATEGORIES[d.category]}</span>
+            <span class="mx-2" aria-hidden="true">·</span>
+            <time datetime={d.publishedAt.toISOString()}>{dateLabel}</time>
+            <span class="mx-2" aria-hidden="true">·</span>
+            {d.readingMinutes} λεπτά ανάγνωση
+          </p>
+        </header>
+
+        {
+          hero && (
+            <figure class="m-0 mb-8">
+              <div class="aspect-[16/9] overflow-hidden rounded border border-line">
+                <Image
+                  src={hero.src}
+                  alt={hero.alt}
+                  widths={[640, 960, 1200]}
+                  sizes="(max-width: 768px) 100vw, 680px"
+                  class="size-full object-cover"
+                  loading="eager"
+                />
+              </div>
+            </figure>
+          )
+        }
+
+        {
+          d.summary && (
+            <Callout variant="accent" title="ΜΕ ΜΙΑ ΜΑΤΙΑ" class="mb-8">
+              <p>{d.summary}</p>
+            </Callout>
+          )
+        }
+
+        <div
+          class="article-body font-body text-base text-ink max-w-[68ch] hyphens-auto
+            [&_h2]:font-display [&_h2]:text-h2 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-28
+            [&_h3]:font-display [&_h3]:text-h3 [&_h3]:mt-8 [&_h3]:mb-3
+            [&_p]:mb-4 [&_p]:leading-[1.65]
+            [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-accent
+            [&_li]:mb-1
+            [&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-muted"
+          lang="el"
+        >
+          <Content />
+        </div>
+
+        {
+          d.redFlags?.length && (
+            <Callout variant="bordered" title="ΠΟΤΕ ΝΑ ΑΠΕΥΘΥΝΘΕΙΤΕ ΑΜΕΣΑ" class="mt-10">
+              <ul class="m-0 list-disc space-y-2 pl-5 marker:text-accent">
+                {d.redFlags.map((flag) => (
+                  <li>{flag}</li>
+                ))}
+              </ul>
+              <p class="mt-3">
+                Σε επείγουσα περίπτωση καλέστε {practice.emergency.numbers.join(' ή ')}.
+              </p>
+            </Callout>
+          )
+        }
+
+        {
+          d.sources?.length && (
+            <section class="mt-10 border-t border-line pt-6">
+              <h2 class="font-display text-h3 text-ink m-0 mb-3">Πηγές</h2>
+              <ul class="m-0 list-disc space-y-1 pl-5 text-muted marker:text-muted">
+                {d.sources.map((s) => (
+                  <li class="font-body text-caption">{s}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <p class="mt-8 font-body text-caption italic text-muted">
+          Το παρόν κείμενο έχει ενημερωτικό χαρακτήρα και δεν υποκαθιστά ιατρική διάγνωση ή θεραπεία.
+          Για προσωπική εκτίμηση επικοινωνήστε με το ιατρείο.
+        </p>
+
+        <section class="mt-10 rounded bg-action p-6 text-surface md:p-8">
+          <h2 class="font-display text-h3 m-0 text-surface">Χρειάζεστε κλινική εκτίμηση;</h2>
+          <p class="mt-2 font-body text-small text-surface/90">
+            Στείλτε αίτημα ραντεβού — θα σας καλέσουμε για επιβεβαίωση.
+          </p>
+          <a
+            href="/rantevou"
+            class="mt-4 inline-flex min-h-11 items-center rounded bg-surface px-6 py-3 font-body text-small font-semibold text-action no-underline hover:opacity-95"
+          >
+            Αίτημα ραντεβού
+          </a>
+        </section>
+
+        {
+          related.length > 0 && (
+            <section class="mt-section-mobile md:mt-12">
+              <h2 class="font-display text-h2 text-ink m-0 mb-2">Σχετικά άρθρα</h2>
+              {related.map((a) => (
+                <ArticleRow
+                  title={a.data.title}
+                  href={`/arthra/${a.id}/`}
+                  excerpt={a.data.excerpt}
+                  category={a.data.category}
+                  publishedAt={a.data.publishedAt}
+                  readingMinutes={a.data.readingMinutes}
+                />
+              ))}
+            </section>
+          )
+        }
+      </article>
+
+      <aside class="lg:col-span-4">
+        <div class="sticky top-[100px]">
+          <PracticalCard />
+        </div>
+      </aside>
+    </div>
+  </div>
+</Page>

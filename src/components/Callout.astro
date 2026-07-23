@@ -1,0 +1,28 @@
+---
+interface Props {
+  variant?: 'warm' | 'bordered' | 'accent';
+  title?: string;
+  class?: string;
+}
+
+const { variant = 'warm', title, class: className = '' } = Astro.props;
+
+const variantClass = {
+  warm: 'bg-warm border border-transparent',
+  bordered: 'bg-surface border border-line border-l-[3px] border-l-accent',
+  accent: 'bg-page border border-line',
+}[variant];
+---
+
+<aside class:list={['rounded p-5 md:p-6', variantClass, className]}>
+  {
+    title && (
+      <p class="m-0 mb-2 font-body text-eyebrow font-semibold tracking-[0.12em] text-accent">
+        {title}
+      </p>
+    )
+  }
+  <div class="font-body text-base text-ink [&_p]:m-0 [&_p+p]:mt-3 [&_ul]:mt-2 [&_ul]:mb-0">
+    <slot />
+  </div>
+</aside>

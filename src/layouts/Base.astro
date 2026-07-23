@@ -1,0 +1,38 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { practice } from '../config/practice';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Extra classes on <body> */
+  bodyClass?: string;
+}
+
+const {
+  title = practice.siteName,
+  description = practice.footerBlurb,
+  bodyClass = '',
+} = Astro.props;
+
+const fullTitle =
+  title === practice.siteName ? title : `${title} · ${practice.siteName}`;
+---
+
+<!doctype html>
+<html lang="el" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{fullTitle}</title>
+    <slot name="head" />
+  </head>
+  <body class:list={['min-h-screen antialiased', bodyClass]}>
+    <slot />
+  </body>
+</html>

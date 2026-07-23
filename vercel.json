@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/nea/:slug",
+      "destination": "/arthra/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/nea/:slug/",
+      "destination": "/arthra/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/proionta/:slug",
+      "destination": "/ypiresies/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/proionta/:slug/",
+      "destination": "/ypiresies/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/schetika-me-emas",
+      "destination": "/iatros",
+      "permanent": true
+    },
+    {
+      "source": "/schetika-me-emas/",
+      "destination": "/iatros/",
+      "permanent": true
+    }
+  ]
+}

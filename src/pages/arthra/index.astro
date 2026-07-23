@@ -1,0 +1,152 @@
+---
+import Page from '../../layouts/Page.astro';
+import EcgRule from '../../components/EcgRule.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import PracticalCard from '../../components/PracticalCard.astro';
+import Callout from '../../components/Callout.astro';
+import { getCollection } from 'astro:content';
+import { ARTICLE_CATEGORIES, type ArticleCategory } from '../../config/practice';
+
+const all = (await getCollection('articles'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+const featured = all.filter((a) => a.data.featured).slice(0, 2);
+const categories = Object.entries(ARTICLE_CATEGORIES) as [ArticleCategory, string][];
+---
+
+<Page
+  title="Άρθρα"
+  description="Ενημερωτικά άρθρα καρδιολογίας για ασθενείς — παράγοντες κινδύνου, συμπτώματα, παθήσεις και θεραπείες."
+>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <div class="lg:col-span-8" data-articles>
+        <p class="m-0 font-body text-eyebrow font-semibold tracking-[0.12em] text-accent">ΕΝΗΜΕΡΩΣΗ</p>
+        <h1 class="font-display text-h1 text-ink m-0 mt-3">Άρθρα</h1>
+        <p class="mt-4 max-w-2xl font-body text-lead text-muted">
+          Σύντομα κείμενα για ασθενείς. Δεν υποκαθιστούν ιατρική εκτίμηση.
+        </p>
+
+        <div class="my-10">
+          <EcgRule />
+        </div>
+
+        {
+          featured.length > 0 && (
+            <div data-featured>
+              <Callout variant="warm" title="ΠΡΟΒΕΒΛΗΜΕΝΑ" class="mb-10">
+                <ul class="m-0 list-none space-y-6 p-0">
+                  {featured.map((a) => (
+                    <li>
+                      <a
+                        href={`/arthra/${a.id}/`}
+                        class="font-display text-h3 text-ink no-underline hover:text-action"
+                      >
+                        {a.data.title}
+                      </a>
+                      <p class="m-0 mt-2 font-body text-caption text-muted">{a.data.excerpt}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Callout>
+            </div>
+          )
+        }
+
+        <div
+          class="mb-8 flex flex-wrap gap-x-4 gap-y-2 border-b border-line pb-4"
+          role="tablist"
+          aria-label="Κατηγορίες"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-filter=""
+            class="filter-tab font-body text-small font-semibold text-action border-b-2 border-action bg-transparent cursor-pointer p-0"
+          >
+            Όλα
+          </button>
+          {
+            categories.map(([key, label]) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-filter={key}
+                class="filter-tab font-body text-small font-semibold text-muted border-b-2 border-transparent bg-transparent cursor-pointer p-0 hover:text-action"
+              >
+                {label}
+              </button>
+            ))
+          }
+        </div>
+
+        <div data-article-list>
+          {
+            all.map((a) => (
+              <div data-category={a.data.category}>
+                <ArticleRow
+                  title={a.data.title}
+                  href={`/arthra/${a.id}/`}
+                  excerpt={a.data.excerpt}
+                  category={a.data.category}
+                  publishedAt={a.data.publishedAt}
+                  readingMinutes={a.data.readingMinutes}
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-[100px]">
+          <PracticalCard />
+        </div>
+      </aside>
+    </div>
+  </div>
+</Page>
+
+<script>
+  function initFilters() {
+    const root = document.querySelector('[data-articles]');
+    if (!(root instanceof HTMLElement)) return;
+
+    const tabs = [...root.querySelectorAll('[data-filter]')];
+    const items = [...root.querySelectorAll('[data-category]')];
+    const featured = root.querySelector('[data-featured]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (!(tab instanceof HTMLElement)) return;
+        const filter = tab.dataset.filter ?? '';
+
+        tabs.forEach((t) => {
+          if (!(t instanceof HTMLElement)) return;
+          const on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.classList.toggle('text-action', on);
+          t.classList.toggle('border-action', on);
+          t.classList.toggle('text-muted', !on);
+          t.classList.toggle('border-transparent', !on);
+        });
+
+        items.forEach((item) => {
+          if (!(item instanceof HTMLElement)) return;
+          const show = !filter || item.dataset.category === filter;
+          item.classList.toggle('hidden', !show);
+        });
+
+        if (featured instanceof HTMLElement) {
+          featured.classList.toggle('hidden', Boolean(filter));
+        }
+      });
+    });
+  }
+
+  initFilters();
+  document.addEventListener('astro:page-load', initFilters);
+</script>

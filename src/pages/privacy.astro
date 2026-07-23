@@ -1,0 +1,55 @@
+---
+import Page from '../layouts/Page.astro';
+import { practice, fullAddress } from '../config/practice';
+---
+
+<Page
+  title="Πολιτική Απορρήτου"
+  description={`Πολιτική απορρήτου του ${practice.practiceName}.`}
+>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <h1 class="font-display text-h1 text-ink m-0">Πολιτική Απορρήτου</h1>
+    <div class="mt-8 max-w-[68ch] space-y-6 font-body text-base text-ink leading-[1.65]">
+      <p class="m-0 text-muted">
+        Τελευταία ενημέρωση: Ιούλιος 2026. Κείμενο προτύπου — προσαρμόστε πριν τη δημοσίευση.
+      </p>
+      <section>
+        <h2 class="font-display text-h2 text-ink m-0 mb-3">Υπεύθυνος επεξεργασίας</h2>
+        <p class="m-0">
+          {practice.doctor.fullName}, {practice.practiceName}, {fullAddress()}.
+          Επικοινωνία: <a href={`mailto:${practice.contact.email}`} class="text-accent">{practice.contact.email}</a>.
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-h2 text-ink m-0 mb-3">Τι συλλέγουμε</h2>
+        <p class="m-0">
+          Μέσω της φόρμας αιτήματος ραντεβού συλλέγονται μόνο στοιχεία επικοινωνίας
+          (ονοματεπώνυμο, τηλέφωνο, προαιρετικό email) και προτιμήσεις ώρας.
+          <strong>Δεν ζητούμε και δεν αποθηκεύουμε περιγραφή συμπτωμάτων ή ιατρικό ιστορικό</strong>
+          μέσω της ιστοσελίδας.
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-h2 text-ink m-0 mb-3">Σκοπός</h2>
+        <p class="m-0">
+          Επεξεργαζόμαστε τα στοιχεία αποκλειστικά για να επικοινωνήσουμε μαζί σας σχετικά με το
+          αίτημα ραντεβού.
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-h2 text-ink m-0 mb-3">Χάρτες και τρίτοι</h2>
+        <p class="m-0">
+          Ο χάρτης Google φορτώνεται μόνο μετά από δική σας ενέργεια («Φόρτωση χάρτη»).
+          Δεν χρησιμοποιούμε αναλυτικά cookies σε αυτή την έκδοση.
+        </p>
+      </section>
+      <section>
+        <h2 class="font-display text-h2 text-ink m-0 mb-3">Δικαιώματα</h2>
+        <p class="m-0">
+          Μπορείτε να ζητήσετε πρόσβαση, διόρθωση ή διαγραφή των στοιχείων επικοινωνίας που μας
+          έχετε στείλει, επικοινωνώντας στο email του ιατρείου.
+        </p>
+      </section>
+    </div>
+  </div>
+</Page>

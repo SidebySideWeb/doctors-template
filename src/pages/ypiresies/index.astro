@@ -1,0 +1,50 @@
+---
+import Page from '../../layouts/Page.astro';
+import EcgRule from '../../components/EcgRule.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import PracticalCard from '../../components/PracticalCard.astro';
+import { getCollection } from 'astro:content';
+import { practice } from '../../config/practice';
+
+const services = (await getCollection('services'))
+  .filter((s) => !s.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Page
+  title="Υπηρεσίες"
+  description={`Εξετάσεις και καρδιολογικός έλεγχος στο ${practice.practiceName}.`}
+>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <p class="m-0 font-body text-eyebrow font-semibold tracking-[0.12em] text-accent">
+          ΕΞΕΤΑΣΕΙΣ
+        </p>
+        <h1 class="font-display text-h1 text-ink m-0 mt-3">Υπηρεσίες</h1>
+        <p class="mt-4 max-w-2xl font-body text-lead text-muted">
+          Κλινική εξέταση και διαγνωστικές εξετάσεις στον ίδιο χώρο. Επιλέξτε εξέταση για λεπτομέρειες διάρκειας, προετοιμασίας και κάλυψης ΕΟΠΥΥ.
+        </p>
+        <div class="my-10">
+          <EcgRule />
+        </div>
+        <div class="grid grid-cols-1 gap-gutter md:grid-cols-2">
+          {
+            services.map((s) => (
+              <ServiceCard
+                title={s.data.title}
+                description={s.data.shortDescription}
+                href={`/ypiresies/${s.id}/`}
+              />
+            ))
+          }
+        </div>
+      </div>
+      <aside class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-[100px]">
+          <PracticalCard />
+        </div>
+      </aside>
+    </div>
+  </div>
+</Page>

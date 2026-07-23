@@ -1,0 +1,170 @@
+---
+import Page from '../../layouts/Page.astro';
+import EcgRule from '../../components/EcgRule.astro';
+import PracticalCard from '../../components/PracticalCard.astro';
+import Callout from '../../components/Callout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { getCollection, render } from 'astro:content';
+import { practice, primaryPhone, telHref, formatPhone } from '../../config/practice';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services
+    .filter((s) => !s.data.draft)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const all = (await getCollection('services'))
+  .filter((s) => !s.data.draft && s.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const phone = primaryPhone();
+const d = entry.data;
+---
+
+<Page title={d.title} description={d.shortDescription}>
+  <div class="mx-auto max-w-[var(--container-max)] px-margin-mobile py-section-mobile md:px-margin-desktop md:py-section">
+    <nav class="mb-6 font-body text-caption text-muted" aria-label="Διαδρομή">
+      <a href="/" class="text-muted no-underline hover:text-action">Αρχική</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <a href="/ypiresies" class="text-muted no-underline hover:text-action">Υπηρεσίες</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-ink">{d.title}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-gutter lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-10">
+        <header>
+          <h1 class="font-display text-h1 text-ink m-0">{d.title}</h1>
+          <p class="mt-4 font-body text-lead text-muted">{d.shortDescription}</p>
+        </header>
+
+        <!-- Με μια ματιά -->
+        <dl class="grid grid-cols-1 gap-4 rounded border border-line bg-surface p-6 sm:grid-cols-3">
+          <div>
+            <dt class="font-body text-eyebrow font-semibold tracking-[0.12em] text-muted">ΔΙΑΡΚΕΙΑ</dt>
+            <dd class="m-0 mt-2 font-display text-h3 text-ink">{d.duration}</dd>
+          </div>
+          <div>
+            <dt class="font-body text-eyebrow font-semibold tracking-[0.12em] text-muted">ΠΡΟΕΤΟΙΜΑΣΙΑ</dt>
+            <dd class="m-0 mt-2 font-display text-h3 text-ink">{d.preparation}</dd>
+          </div>
+          <div>
+            <dt class="font-body text-eyebrow font-semibold tracking-[0.12em] text-muted">ΑΠΟΤΕΛΕΣΜΑ</dt>
+            <dd class="m-0 mt-2 font-display text-h3 text-ink">{d.resultTiming}</dd>
+          </div>
+        </dl>
+
+        <EcgRule width={100} />
+
+        <div class="prose-article font-body text-base text-ink space-y-4 [&_p]:leading-[1.65]">
+          <Content />
+        </div>
+
+        {
+          d.shows?.length && (
+            <section>
+              <h2 class="font-display text-h2 text-ink m-0 mb-4">Τι δείχνει η εξέταση</h2>
+              <ul class="m-0 grid list-disc grid-cols-1 gap-2 pl-5 marker:text-accent sm:grid-cols-2">
+                {d.shows.map((item) => (
+                  <li class="font-body text-base text-ink">{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          d.whenRecommended?.length && (
+            <section>
+              <h2 class="font-display text-h2 text-ink m-0 mb-4">Πότε συνιστάται</h2>
+              <ul class="m-0 list-disc space-y-2 pl-5 marker:text-accent">
+                {d.whenRecommended.map((item) => (
+                  <li class="font-body text-base text-ink">{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          d.eopyyCovered && (
+            <Callout variant="warm" title="ΕΟΠΥΥ">
+              <p>{practice.insurance.note}. Έχετε μαζί σας ΑΜΚΑ και παραπεμπτικό όπου απαιτείται.</p>
+            </Callout>
+          )
+        }
+
+        <Callout variant="bordered" title="Ο ΙΑΤΡΟΣ">
+          <p>{practice.doctor.trainingPullout}</p>
+        </Callout>
+
+        <section class="rounded border border-line bg-page p-6 md:p-8">
+          <h2 class="font-display text-h3 text-ink m-0 mb-4">Κλείστε ραντεβού</h2>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a
+              href={telHref(phone.number)}
+              class="inline-flex min-h-11 items-center justify-center rounded bg-action px-6 py-3 font-body text-small font-semibold text-surface no-underline hover:bg-action-hover"
+            >
+              Κλήση {formatPhone(phone.number)}
+            </a>
+            <a
+              href="/rantevou"
+              class="inline-flex min-h-11 items-center justify-center rounded border border-action px-6 py-3 font-body text-small font-semibold text-action no-underline hover:bg-surface"
+            >
+              Ηλεκτρονική αίτηση
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="sticky top-[100px] space-y-6">
+          <PracticalCard />
+          <div class="rounded border border-line bg-surface p-6">
+            <p class="m-0 mb-4 font-body text-[11px] font-semibold tracking-widest text-muted">
+              ΑΛΛΕΣ ΥΠΗΡΕΣΙΕΣ
+            </p>
+            <ul class="m-0 list-none space-y-3 p-0">
+              {
+                all.map((s) => (
+                  <li>
+                    <a
+                      href={`/ypiresies/${s.id}/`}
+                      class="font-body text-small font-semibold text-ink no-underline hover:text-action"
+                    >
+                      {s.data.title}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {
+      all.length > 0 && (
+        <section class="mt-section-mobile md:mt-section">
+          <h2 class="font-display text-h2 text-ink m-0 mb-8">Σχετικές εξετάσεις</h2>
+          <div class="grid grid-cols-1 gap-gutter md:grid-cols-3">
+            {all.map((s) => (
+              <ServiceCard
+                title={s.data.title}
+                description={s.data.shortDescription}
+                href={`/ypiresies/${s.id}/`}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Page>
